@@ -1,3 +1,5 @@
+don't.
+
 >>> warning
 It is mandatory that you learn the basics of programming and JavaScript before you start using KubeJS!
 <<<
@@ -15,7 +17,7 @@ This command will generate all the typings (documentation) within your modpack's
 The next thing you need to do is open your modpack's folder (be it named .minecraft, or your modpack's name) in Visual Studio Code and open the `kubejs` folder.
 
 # The Folder Structure
-The [Folder Structure](https://kubejs.com/wiki/folder-structure) category explains the `kubejs` folder structure in more depth. 
+The [Folder Structure](https://kubejs.com/wiki/folder-structure) category explains the `kubejs` folder structure in more depth.
 For now, there are 3 folders that you should be aware of:
 - `server_scripts`
 - `client_scripts`
