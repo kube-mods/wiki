@@ -1,6 +1,0 @@
-# Example
-```js
-RecipeViewerEvents.removeRecipes(event => {
-	event.remove('minecraft:cooked_beef_from_campfire_cooking')
-})
-```

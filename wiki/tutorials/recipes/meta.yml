@@ -1,3 +1,0 @@
-priority: 90
-script: "server"
-see-also: "$ServerEvents/recipes"

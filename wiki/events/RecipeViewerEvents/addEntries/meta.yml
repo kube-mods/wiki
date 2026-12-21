@@ -1,3 +1,0 @@
-script: "common"
-event-result: false
-required-event-target: "RecipeViewerEntryType"
