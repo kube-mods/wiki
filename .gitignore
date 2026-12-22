@@ -8,3 +8,4 @@ build/
 local/
 kubejs_wiki_repo_metadata.json
 .vscode
+.wiki-meta/
