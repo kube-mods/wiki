@@ -18,7 +18,7 @@ ItemEvents.rightClicked('minecraft:spyglass', event => {
 			break
 		case 'block': // Tell the position of the block that the player is looking at
 			let { x, y, z } = result.block.pos
-			player.tell(`I see a block at coordinates: [${x}, ${y}, ${z}]!`)
+			player.tell(`I see a block at coordinates: [$\{x}, $\{y}, $\{z}]!`)
 			break
 		case 'entity': // Tell the type of entity (localized) that the player is looking at
 			player.tell(`I see a ${result.entity.entityType.description.string}!`)
@@ -102,7 +102,7 @@ A {HitResultType} enumeration member that specifies what did the ray tracing ope
 - `[js]'miss'`: if no entity or block has been hit,
 - `[js]'block'`: if a block has been hit,
 - `[js]'entity'`: if an entity has been hit.
-Can be loosely compared to by its string value.
+Can be equated to its string representation.
 
 <<<
 

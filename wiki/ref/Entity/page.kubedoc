@@ -1810,7 +1810,7 @@ entity.horizontalFacing // read-only bean
 Gets the entity's horizontal facing direction - that is, the cardinal direction to which the entity's yaw is closer to.
 
 **Return value**
-A {Direction} enumeration member representing the horizontal direction the entity is facing. String representations of possible values are: `[js]'north'`, `[js]'south'`, `[js]'east'`, `[js]'west'`. Can be loosely compared to by its string name.
+A {Direction} enumeration member representing the horizontal direction the entity is facing. String representations of possible values are: `[js]'north'`, `[js]'south'`, `[js]'east'`, `[js]'west'`. Can be equated to its string representation.
 
 **Example**
 
@@ -1841,7 +1841,7 @@ Gets the entity's facing direction - that is, the cardinal direction to which th
 If the entity looks 45 degrees up or down, `[js]'up'` and `[js]'down'` directions are returned respectively. Otherwise, the direction returned is the same as one returned by [`entity.getHorizontalFacing()`](#gethorizontalfacing)
 
 **Return value**
-A {Direction} enumeration member representing the horizontal direction the entity is facing. String representations of possible values are: `[js]'up'`, `[js]'down'`, `[js]'north'`, `[js]'south'`, `[js]'east'`, `[js]'west'`. Can be loosely compared to by its string name.
+A {Direction} enumeration member representing the horizontal direction the entity is facing. String representations of possible values are: `[js]'up'`, `[js]'down'`, `[js]'north'`, `[js]'south'`, `[js]'east'`, `[js]'west'`. Can be equated to its string representation.
 
 **Example**
 
@@ -2282,7 +2282,7 @@ Gets or sets the entity's pose.
 - `[js]pose`: The new entity's {Pose}. String representations of possible values are: `[js]'standing'`, `[js]'fall_flying'`, `[js]'sleeping'`, `[js]'swimming'`, `[js]'spin_attack'`, `[js]'crouching'`, `[js]'long_jumping'`, `[js]'dying'`, `[js]'croaking'`, `[js]'using_tongue'`, `[js]'sitting'`, `[js]'roaring'`, `[js]'sniffing'`, `[js]'emerging'`, `[js]'digging'`, `[js]'sliding'`, `[js]'shooting'`, `[js]'inhaling'`.
 
 **Getter return value**
-The entity's current {Pose}. Can be loosely compared to by its string value.
+The entity's current {Pose}. Can be equated to its string representation.
 <<<
 
 | <#getPose-setPose>             |
@@ -4232,7 +4232,7 @@ entity.removalReason // read-only bean
 Gets the entity's removal reason, if the entity is removed from the world.
 
 **Return value**
-The reason why the entity should be removed from the world, or `[js]null` if the entity is not removed from the world. It is a `RemovalReason` enumeration. If not `[js]null`, string representations of possible values are: `[js]'killed'`, `[js]'discarded'`, `[js]'unloaded_to_chunk'`, `[js]'unloaded_with_player'`, `[js]'changed_dimension'`. Can be loosely compared to by its string value.
+The reason why the entity should be removed from the world, or `[js]null` if the entity is not removed from the world. It is a `RemovalReason` enumeration. If not `[js]null`, string representations of possible values are: `[js]'killed'`, `[js]'discarded'`, `[js]'unloaded_to_chunk'`, `[js]'unloaded_with_player'`, `[js]'changed_dimension'`. Can be equated to its string representation.
 
 <<<
 
@@ -5315,7 +5315,7 @@ entity.soundSource // read-only bean
 ```
 
 **Return value**
-A {SoundSource} enumeration member representing the entity's sound source. String representations of possible values are: `[js]'master'`, `[js]'music'`, `[js]'records'`, `[js]'weather'`, `[js]'blocks'`, `[js]'hostile'`, `[js]'neutral'`, `[js]'players'`, `[js]'ambient'`, `[js]'voice'`. Can be loosely compared to by its string name.
+A {SoundSource} enumeration member representing the entity's sound source. String representations of possible values are: `[js]'master'`, `[js]'music'`, `[js]'records'`, `[js]'weather'`, `[js]'blocks'`, `[js]'hostile'`, `[js]'neutral'`, `[js]'players'`, `[js]'ambient'`, `[js]'voice'`. Can be equated to its string representation.
 <<<
 
 | <#getsoundsource>             |
