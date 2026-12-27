@@ -248,43 +248,43 @@ console.log('Hello, world!')
 | Title            |
 | <#cell-contents> |
 
-### Special references
+## Special references
 
 These references are hardcoded into the wiki server software itself:
 
-- `<#$event-list>`
+### `<#$event-list>`
 Displays a list of events.
-<#$event-list>
+See [[/events]] for example of usage.
 
-- `<#$st-s>`
-Something about startup scripts.
+### `<#$st-s>`
+Displays a stylized link to `folder-structure/startup_scripts` article.
 <#$st-s>
 
-- `<#$se-s>`
-Something about server scripts.
+### `<#$se-s>`
+Displays a stylized link to `folder-structure/server_scripts` article.
 <#$se-s>
 
-- `<#$cl-s>`
-Something about client scripts.
+### `<#$cl-s>`
+Displays a stylized link to `folder-structure/client_scripts` article.
 <#$cl-s>
 
-- `<#$preview-list>`
+### `<#$preview-list>`
 A list of PR previews.
-<#$preview-list>
+See [[/preview]] for example of usage.
 
-- `<#$hof-main-devs>`
+### `<#$hof-main-devs>`
 Hall of fame: Main devs (unfinished)
 <#$hof-main-devs>
 
-- `<#$hof-contributors>`
+### `<#$hof-contributors>`
 Hall of fame: Contributors (unfinished)
 <#$hof-main-devs>
 
-- `<#$hof-wiki-contributors>`
+### `<#$hof-wiki-contributors>`
 Hall of fame: Wiki contributors (unfinished)
 <#$hof-wiki-contributors>
 
-- `<#$hof-addon-developers>`
+### `<#$hof-addon-developers>`
 Hall of fame: Addon developers (unfinished)
 <#$hof-addon-developers>
 
