@@ -101,12 +101,13 @@ These won't be replaced by placeholders, as the following aren't valid placehold
 
 Placeholder replacement happens before wiki syntax is processed, so the replacement is not context-aware. Keep this in mind when writing code examples, especially those involving template literals.
 
+// In the codeblocks describing kubedoc, zero-width space is used in order for backticks to not open/close code blocks.
 >>> danger
 The following kubedoc:
 ```kubedoc
-`​`​`js
+\```js
 player.tell(`The entity is located at: $\{x}, $\{y}, $\{z}!`)
-`​`​`
+\```
 ```
 will be rendered as:
 ```js
