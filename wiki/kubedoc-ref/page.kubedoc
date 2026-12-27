@@ -43,6 +43,17 @@ Note the auto-generated anchor name (`header-3-2`)
 
 ---
 
+## Comments
+
+Kubedoc supports comments! `//` starts a line comment. There are no block comments. The comment is not rendered on the page.
+
+**Example**
+```kubedoc
+// Commenting something...
+```
+
+---
+
 ## Highlights
 
 Two kinds of highlights are supported:
@@ -146,8 +157,7 @@ Markdown-style links are meant to be used to link outside of this wiki, but can 
 MediaWiki-style links are meant to link to articles inside of the wiki. These links don't support linking to anchors, but they will gain a popup displaying the subtitle of the article when hovered on. They will also verify, whether the page actually exists on the wiki.
 
 >>> #classref
-#[[red|Not recommended]] - this kind of link makes assumptions about the shape of the wiki.
-If path starts with `$`, the link will refer to a class reference in `ref` folder. If there's no such class reference, the link will refer to the article in `events` folder.
+#[[red|Not recommended]] - this kind of link makes assumptions about the shape of the wiki.<br>If path starts with `$`, the link will refer to a class reference in `ref` folder. [Redirects](#class-name-redirects) will apply if applicable. If there's no such class reference, the link will refer to the article in `events` folder.
 <<<
 
 The page is located as follows:
@@ -161,7 +171,7 @@ The page is located as follows:
 | `\[[/fake-page]]`                  | [[/fake-page]]                 |
 | `\[[$void]]`                       | [[$void]]                      |
 | `\[[$ID]]`                         | [[$ID]]                        |
-| `\[[$ServerEvents.basicCommand]]`  | [[$ServerEvents.basicCommand]] |
+| `\[[$ServerEvents/basicCommand]]`  | [[$ServerEvents/basicCommand]] |
 | `\[[subpage]]`                     | [[subpage]]                    |
 | `\[[/test|See this page]]`         | [[/test|See this page]]        |
 
@@ -207,4 +217,116 @@ Can be used to color text within itself. Takes two parameters: the color and the
 | `#[[purple|Purple text]]`   | #[[purple|Purple text]]   |
 | `#[[magenta|Magenta text]]` | #[[magenta|Magenta text]] |
 | `#[[|Transparent text]]`    | #[[|Transparent text]]    |
-| `#[[#FDCAB9|Cool color]]`   | #[[#123456|Cool color]]   |
+| `#[[#FDCAB9|Cool color]]`   | #[[#FDCAB9|Cool color]]   |
+
+## Variable block reference
+
+Embeds content from a variable block into the page. For a `#cell-contents` variable block, the reference will be `<#cell-contents>`. As the variable block reference is an inline element, it can be used to insert blocks of content in places that usually only accept a single line (for example tables).
+
+// In the codeblocks describing kubedoc, zero-width space is used in order for backticks to not open/close code blocks.
+```kubedoc
+>>> #cell-contents
+Some cool JS code below!
+`​`​`js
+console.log('Hello, world!')
+`​`​`
+<<<
+
+| Title            |
+| <#cell-contents> |
+```
+
+will be rendered as:
+
+>>> #cell-contents
+Some cool JS code below!
+```js
+console.log('Hello, world!')
+```
+<<<
+
+| Title            |
+| <#cell-contents> |
+
+### Special references
+
+These references are hardcoded into the wiki server software itself:
+
+- `<#$event-list>`
+Displays a list of events.
+<#$event-list>
+
+- `<#$st-s>`
+Something about startup scripts.
+<#$st-s>
+
+- `<#$se-s>`
+Something about server scripts.
+<#$se-s>
+
+- `<#$cl-s>`
+Something about client scripts.
+<#$cl-s>
+
+- `<#$preview-list>`
+A list of PR previews.
+<#$preview-list>
+
+- `<#$hof-main-devs>`
+Hall of fame: Main devs (unfinished)
+<#$hof-main-devs>
+
+- `<#$hof-contributors>`
+Hall of fame: Contributors (unfinished)
+<#$hof-main-devs>
+
+- `<#$hof-wiki-contributors>`
+Hall of fame: Wiki contributors (unfinished)
+<#$hof-wiki-contributors>
+
+- `<#$hof-addon-developers>`
+Hall of fame: Addon developers (unfinished)
+<#$hof-addon-developers>
+
+## Class member
+#[[red|Usage not recommended]]:
+- This element makes assumptions about the shape of the wiki.
+- TypeScript-like syntax is proven to be confusing for beginners, as beginners confuse `name: Type` parameter syntax with object member syntax.
+
+Describes a class member (field or method) using TypeScript-like syntax:
+```
+fieldName: FieldType
+methodName(param1: Param1Type, param2?: Param2Type): ReturnType
+```
+
+Used types are parsed and transformed into links to class references in `ref` folder. Class member name can have a leading dot, but nothing behind it. If a parameter or return value does not specify a type, the type becomes `unknown`.
+
+If used together with a [header](#headers), the name of the header will become the name of the member.
+
+**Example**
+
+### $$displayName(name: Component): self
+
+### Special names
+When used as a type:
+- `self`: Refers to the class that defines the member (used to describe builder method return values)
+- `unknown`: Refers to an unknown type.
+
+### Class name redirects
+| Class name                                                                                                                   | Redirects to     |
+| `void`, `Void`                                                                                                               | [[/ref/Void]]    |
+| `boolean`, `Boolean`                                                                                                         | [[/ref/Boolean]] |
+| `number`, `Number`, `byte`, `short`, `int`, `long`, `float`, `double`, `Byte`, `Short`, `Integer`, `Long`, `Float`, `Double` | [[/ref/Number]]  |
+| `string`, `String`, `char`, `Character`                                                                                      | [[/ref/String]]  |
+| `id`, `ID`, `ResourceLocation`, `Identifier`                                                                                 | [[/ref/ID]]      |
+
+### Examples
+
+| Syntax                                                                                         | Results in                                                                                   |
+| `$$displayName(name: Component): self`                                                         | $$displayName(name: Component): self                                                         |
+| `$$.displayName(name: Component): self`                                                        | $$.displayName(name: Component): self                                                        |
+| `$$.distanceToSqr(position: Vec3): double`                                                     | $$.distanceToSqr(position: Vec3): double                                                     |
+| `$$field: Entity`                                                                              | $$field: Entity                                                                              |
+| `$$isInFluidType(predicate: BiPredicate<FluidType, Double>, isForAllTypes?: boolean): boolean` | $$isInFluidType(predicate: BiPredicate<FluidType, Double>, isForAllTypes?: boolean): boolean |
+
+# Block elements
