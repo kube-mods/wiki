@@ -1,4 +1,4 @@
-Kubedoc is the custom wiki language used to write articles on this wiki. Its basic syntax is equivalent to that of Markdown, but not all features are 1:1 compatible with Markdown.
+Kubedoc is the custom wiki language used to write articles on this wiki. It is similar to Markdown, but not all features are 1:1 compatible with Markdown.
 
 # Inline elements
 
@@ -11,12 +11,40 @@ Kubedoc is the custom wiki language used to write articles on this wiki. Its bas
 | `__Underline__`         | __Underline__         |
 | `~~Strikethrough~~`     | ~~Strikethrough~~     |
 
+## Headers
+
+Kubedoc supports 3 levels of headers. Each header automatically generates an anchor and a reference to it in the left sidebar. If there are two headers with the same name, the generated anchor will have a number appended to it, starting with 2 - unlike Markdown, which starts with 1.
+
+**Syntax**
+```kubedoc
+# Header 1
+
+## Header 2
+
+### Header 3
+
+### Header 3
+Note the auto-generated anchor name (`header-3-2`)
+```
+
+**Result**
+
+# Header 1
+
+## Header 2
+
+### Header 3
+
+### Header 3
+Note the auto-generated anchor name (`header-3-2`)
+
 ## Inline code blocks
 
-Unlike Markdown, Kubedoc supports syntax highlighting in inline code blocks. This is done by putting `\[<language>]` before the contents of the code block. The square brackets may be escaped with `//`.
+Unlike Markdown, Kubedoc supports syntax highlighting in inline code blocks. This is done by putting the language code in square brackets (for example `\[js]`) before the contents of the code block. The square brackets may be escaped with `\\` to prevent this from happening. The backticks themselves may be escaped to prevent forming the code block where they aren't desired.
 
-| Syntax                                                     | Results in                                              |
-| `\`Hello, world!\``                                        | `Hello, world!`                                         |
-| `\`[js]console.log('Hello, world!')\``                     | `[js]console.log('Hello, world!')`                      |
-| `\`[java]public class AbstractSingletonProxyFactoryBean\`` | `[java] public class AbstractSingletonProxyFactoryBean` |
-| `\`\\[js]\``                                               | `\[js]`                                                 |
+| Syntax                                                     | Results in                                             |
+| `\`Hello, world!\``                                        | `Hello, world!`                                        |
+| `\`[js]console.log('Hello, world!')\``                     | `[js]console.log('Hello, world!')`                     |
+| `\`[java]public class AbstractSingletonProxyFactoryBean\`` | `[java]public class AbstractSingletonProxyFactoryBean` |
+| `\`\\[js]\``                                               | `\[js]`                                                |
+| `\\\`Not a code block\\\``                                 | \`Not a code block\`                                   |
