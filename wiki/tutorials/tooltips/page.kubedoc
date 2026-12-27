@@ -35,7 +35,7 @@ ItemEvents.tooltip(event => {
   event.addAdvanced('minecraft:player_head', (item, advanced, text) => {
     const playerName = item.nbt?.SkullOwner?.Name
     if (playerName) {
-      text.add(Text.red(`The head of ${playerName}`))
+      text.add(Text.red(`The head of $\{playerName}`))
     }
   })
 })

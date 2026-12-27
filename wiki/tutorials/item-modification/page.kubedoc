@@ -112,7 +112,7 @@ ItemEvents.foodEaten('minecraft:diamond', event => {
 	const diamondsEaten = (player.persistentData.getInt('diamonds_eaten') ?? 0) + 1;
 	player.persistentData.putInt('diamonds_eaten', diamondsEaten);
 
-	player.tell(`You ate a diamond! You've eaten ${diamondsEaten} so far.`);
+	player.tell(`You ate a diamond! You've eaten $\{diamondsEaten} so far.`);
 });
 
 ```

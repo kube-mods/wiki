@@ -183,7 +183,7 @@ Represents an intersection type. Will be `Type1 & Type2 ...` when formatted.
         },
         {
             "type": "type:primitive",
-            "name": "`${string}:${string}`"
+            "name": "`$\{string}:$\{string}`"
         }
     ]
 }
