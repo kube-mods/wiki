@@ -11,9 +11,12 @@ Kubedoc is the custom wiki language used to write articles on this wiki. It is s
 | `__Underline__`         | __Underline__         |
 | `~~Strikethrough~~`     | ~~Strikethrough~~     |
 
+---
+
 ## Headers
 
 Kubedoc supports 3 levels of headers. Each header automatically generates an anchor and a reference to it in the left sidebar. If there are two headers with the same name, the generated anchor will have a number appended to it, starting with 2 - unlike Markdown, which starts with 1.
+Hover over the header. You'll see # appear to the left of the header - it links to this particular header.
 
 **Syntax**
 ```kubedoc
@@ -38,6 +41,20 @@ Note the auto-generated anchor name (`header-3-2`)
 ### Header 3
 Note the auto-generated anchor name (`header-3-2`)
 
+---
+
+## Highlights
+
+Two kinds of highlights are supported:
+
+| Syntax                  | Results in             |
+| `==Highlight==`         | ==Highlight==          |
+| `===Error highlight===` | ===Error highlight===  |
+
+The error highlight is internally generated, if a [placeholder](#placeholders) is not available.
+
+---
+
 ## Inline code blocks
 
 Unlike Markdown, Kubedoc supports syntax highlighting in inline code blocks. This is done by putting the language code in square brackets (for example `\[js]`) before the contents of the code block. The square brackets may be escaped with `\\` to prevent this from happening. The backticks themselves may be escaped to prevent forming the code block where they aren't desired.
@@ -48,3 +65,70 @@ Unlike Markdown, Kubedoc supports syntax highlighting in inline code blocks. Thi
 | `\`[java]public class AbstractSingletonProxyFactoryBean\`` | `[java]public class AbstractSingletonProxyFactoryBean` |
 | `\`\\[js]\``                                               | `\[js]`                                                |
 | `\\\`Not a code block\\\``                                 | \`Not a code block\`                                   |
+
+---
+
+## Placeholders
+
+Placeholders specified in the article (like `\{hello}`) are replaced with a string corresponding to the placeholder name specified in a language specific `.yml` file (for example, `en.yml` for English). The placeholders are searched for in order:
+. The user language's `.yml` file corresponding to the article,
+. The `en.yml` file corresponding to the article,
+. `global.yml`.
+If no placeholder is found, the placeholder is internally escaped and wrapped in `===` (error highlight).
+
+| Syntax                  | Results in           |
+| `\{hello}`              | {hello}              |
+| `\{code}`               | {code}               |
+| `\{no}`                 | {no}                 |
+| `\{yes}`                | {yes}                |
+| `\{bogus-non-existent}` | {bogus-non-existent} |
+| `\\\{escaped}`          | \{escaped}           |
+
+Valid placeholder names must start with a letter of any case. After which, any alphanumeric character, digits, `_` and `-` are valid.
+
+These will be replaced with placeholders, as the following are valid placeholder names:
+- `\{MyCoolPlaceholder}`
+- `\{my-cool-placeholder}`
+- `\{my_cool_placeholder}`
+- `\{The12Eggs}`
+
+These won't be replaced by placeholders, as the following aren't valid placeholder names:
+- `{event.entity}`
+- `{My cool placeholder}`
+- `{102Dalmatians}`
+- `{-skewer-}`
+- `{__oOo__}`
+
+Placeholder replacement happens before wiki syntax is processed, so the replacement is not context-aware. Keep this in mind when writing code examples, especially those involving template literals.
+
+>>> danger
+The following kubedoc:
+```kubedoc
+\`\`\`js
+player.tell(`The entity is located at: $\{x}, $\{y}, $\{z}!`)
+\`\`\`
+```
+will be rendered as:
+```js
+player.tell(`The entity is located at: ${x}, ${y}, ${z}!`)
+```
+Notice how `===` were added before and after the curly brackets - this is how kubedoc parser highlights missing placeholders. 
+<<<
+
+>>> success
+To prevent placeholders from forming, escape the first curly bracket.
+```kubedoc
+\`\`\`js
+player.tell(`The entity is located at: $\\\{x}, $\\\{y}, $\\\{z}!`)
+\`\`\`
+```
+will be rendered as:
+```js
+player.tell(`The entity is located at: $\{x}, $\{y}, $\{z}!`)
+```
+<<<
+
+---
+
+
+
