@@ -97,7 +97,7 @@ minecraft {
 	runs {
 		client {
 			property 'mixin.env.remapRefMap', 'true'
-			property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
+			property 'mixin.env.refMapRemappingFile', "$\{projectDir}/build/createSrgToMcp/output.srg"
 		}
 		// should be analogue for any other runs you have
 	}

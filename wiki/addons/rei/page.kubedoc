@@ -125,7 +125,7 @@ REIEvents.groupEntries(event => {
   useNbt.forEach(id => {
     const item = Item.of(id)
     const { namespace, path } = Utils.id(item.id)
-    event.groupSameItem(`kubejs:rei_groups/${namespace}/${path}`, item.name, item)
+    event.groupSameItem(`kubejs:rei_groups/$\{namespace}/$\{path}`, item.name, item)
   })
 
   // Items can also be grouped using anything that can be expressed as an IngredientJS,
@@ -173,7 +173,7 @@ onEvent('rei.group', event => {
   useNbt.forEach(id => {
     const item = Item.of(id)
     const { namespace, path } = Utils.id(item.id)
-    event.groupSameItem(`kubejs:rei_groups/${namespace}/${path}`, item.name, item)
+    event.groupSameItem(`kubejs:rei_groups/$\{namespace}/$\{path}`, item.name, item)
   })
 
   // Items can also be grouped using anything that can be expressed as an IngredientJS,
