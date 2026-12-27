@@ -119,7 +119,7 @@ Notice how `===` were added before and after the curly brackets - this is how ku
 To prevent placeholders from forming, escape the first curly bracket.
 ```kubedoc
 \`\`\`js
-player.tell(`The entity is located at: $\\\{x}, $\\\{y}, $\\\{z}!`)
+player.tell(`The entity is located at: $\\{x}, $\\{y}, $\\{z}!`)
 \`\`\`
 ```
 will be rendered as:
