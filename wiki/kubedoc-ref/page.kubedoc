@@ -84,7 +84,7 @@ If no placeholder is found, the placeholder is internally escaped and wrapped in
 | `\{bogus-non-existent}` | {bogus-non-existent} |
 | `\\\{escaped}`          | \{escaped}           |
 
-Valid placeholder names must start with a letter of any case. After which, any alphanumeric character, digits, `_` and `-` are valid.
+Valid placeholder names must start with an ASCII letter of any case. After which, any ASCII alphanumeric character, `_` and `-` are valid.
 
 These will be replaced with placeholders, as the following are valid placeholder names:
 - `\{MyCoolPlaceholder}`
@@ -131,5 +131,80 @@ player.tell(`The entity is located at: $\{x}, $\{y}, $\{z}!`)
 
 ---
 
+## Links and embeds
 
+### Markdown-style links
+Markdown-style links are meant to be used to link outside of this wiki, but can be also used to link to a specific anchor in an article.
 
+| Syntax                                                      | Results in                                               |
+| `\[example dot com](https://example.com/)`                  | [example dot com](https://example.com/)                  |
+| `\[Placeholders](#placeholders)`                            | [Placeholders](#placeholders)                            |
+| `\[Adding recipes](/wiki/tutorials/recipes#adding-recipes)` | [Adding recipes](/wiki/tutorials/recipes#adding-recipes) |
+
+### MediaWiki-style links
+
+MediaWiki-style links are meant to link to articles inside of the wiki. These links don't support linking to anchors, but they will gain a popup displaying the subtitle of the article when hovered on. They will also verify, whether the page actually exists on the wiki.
+
+>>> #classref
+[[red|Not recommended]] - this kind of link makes assumptions about the shape of the wiki.
+If path starts with `$`, the link will refer to a class reference in `ref` folder. If there's no such class reference, the link will refer to the article in `events` folder.
+<<<
+
+The page is located as follows:
+. `.` refers to this page.
+. <#classref>
+. If the name does not start with `/`, the link will refer to a subpage contained within this page's folder.
+. If the name does start with `/`, the link will refer to a page at the provided address. `wiki` is considered to be the root folder.
+
+| Syntax                             | Results in                     |
+| `\[[/test]]`                       | [[/test]]                      |
+| `\[[/fake-page]]`                  | [[/fake-page]]                 |
+| `\[[$void]]`                       | [[$void]]                      |
+| `\[[$ID]]`                         | [[$ID]]                        |
+| `\[[$ServerEvents/basicCommand]]`  | [[$ServerEvents/basicCommand]] |
+| `\[[subpage]]`                     | [[subpage]]                    |
+| `\[[/test|See this page]]`         | [[/test|See this page]]        |
+
+### Media
+
+Can be used to link to media (image or video). If the path does not start with a slash, the file is found in the same folder as the article. Otherwise, the `wiki` folder is considered to be the root. Can also have a description (alternative text) attached to it.
+
+| Syntax                                                          | Results in                                                    |
+| `![[test.png]]`                                                 | ![[test.png]]                                                 |
+| `![[test.png|Very inspirational image]]`                        | ![[test.png|Very inspirational image]]                        |
+| `![[fireworks.mp4|Fireworks!]]`                                 | ![[fireworks.mp4|Fireworks!]]                                 |
+| `![[/other/hall-of-fame/support/slv.png|Silver Support badge]]` | ![[/other/hall-of-fame/support/slv.png|Silver Support badge]] |
+
+### Emoji
+
+An inline image.
+
+```kubedoc
+![[emoji:/other/hall-of-fame/support/slv.png|Silver Support badge]] Silver Support
+```
+
+will be rendered as:
+![[emoji:/other/hall-of-fame/support/slv.png|Silver Support badge]] Silver Support
+
+### YouTube videos
+
+Can be used to embed a YouTube video inside of article. Syntax similar to [image](#image), except the path must start with `youtube:`, followed by the video ID.
+
+| Syntax                                 | Results in                           |
+| `![[youtube:YAAHW7AZx48]]`             | ![[youtube:YAAHW7AZx48]]             |
+| `![[youtube:7HNuh_KCHM0|It's water.]]` | ![[youtube:7HNuh_KCHM0|It's water.]] |
+
+## Text color
+
+Can be used to color text within itself. Takes two parameters: the color and the text, separated by `|`. The color may be one of: `red`, `orange`, `yellow`, `green`, `blue`, `purple`, `magenta`, or color in any CSS format. If the color string is empty, the resulting text is transparent.
+
+| Syntax                      | Results in                |
+| `#[[red|Red text]]`         | #[[red|Red text]]         |
+| `#[[orange|Orange text]]`   | #[[orange|Orange text]]   |
+| `#[[yellow|Yellow text]]`   | #[[yellow|Yellow text]]   |
+| `#[[green|Green text]]`     | #[[green|Green text]]     |
+| `#[[blue|Blue text]]`       | #[[blue|Blue text]]       |
+| `#[[purple|Purple text]]`   | #[[purple|Purple text]]   |
+| `#[[magenta|Magenta text]]` | #[[magenta|Magenta text]] |
+| `#[[|Transparent text]]`    | #[[|Transparent text]]    |
+| `#[[#123456|Cool color]]`   | #[[#123456|Cool color]]   |
