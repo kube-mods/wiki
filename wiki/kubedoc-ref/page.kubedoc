@@ -11,3 +11,12 @@ Kubedoc is the custom wiki language used to write articles on this wiki. Its bas
 | `__Underline__`         | __Underline__         |
 | `~~Strikethrough~~`     | ~~Strikethrough~~     |
 
+## Inline code blocks
+
+Unlike Markdown, Kubedoc supports syntax highlighting in inline code blocks. This is done by putting `\[<language>]` before the contents of the code block. The square brackets may be escaped with `//`.
+
+| Syntax                                                     | Results in                                              |
+| `\`Hello, world!\``                                        | `Hello, world!`                                         |
+| `\`[js]console.log('Hello, world!')\``                     | `[js]console.log('Hello, world!')`                      |
+| `\`[java]public class AbstractSingletonProxyFactoryBean\`` | `[java] public class AbstractSingletonProxyFactoryBean` |
+| `\`\\[js]\``                                               | `\[js]`                                                 |
