@@ -1,0 +1,13 @@
+Kubedoc is the custom wiki language used to write articles on this wiki. Its basic syntax is equivalent to that of Markdown, but not all features are 1:1 compatible with Markdown.
+
+# Inline elements
+
+## Basic formatting
+
+| Syntax                  | Results in            |
+| `*Italic*`              | *Italic*              |
+| `**Bold**`              | **Bold**              |
+| `***Bold and italic***` | ***Bold and italic*** |
+| `__Underline__`         | __Underline__         |
+| `~~Strikethrough~~`     | ~~Strikethrough~~     |
+
