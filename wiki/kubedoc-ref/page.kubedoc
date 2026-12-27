@@ -257,15 +257,15 @@ Displays a list of events.
 See [[/events]] for example of usage.
 
 ### `<#$st-s>`
-Displays a stylized link to `folder-structure/startup_scripts` article.
+Displays a stylized link to `folder-structure/startup-scripts` article.
 <#$st-s>
 
 ### `<#$se-s>`
-Displays a stylized link to `folder-structure/server_scripts` article.
+Displays a stylized link to `folder-structure/server-scripts` article.
 <#$se-s>
 
 ### `<#$cl-s>`
-Displays a stylized link to `folder-structure/client_scripts` article.
+Displays a stylized link to `folder-structure/client-scripts` article.
 <#$cl-s>
 
 ### `<#$preview-list>`
@@ -299,6 +299,8 @@ fieldName: FieldType
 methodName(param1: Param1Type, param2?: Param2Type): ReturnType
 ```
 
+Types must be described like in Java: primitive types (`int`), class types (`ResourceLocation`), array types (`String[]`) and generic types (`Supplier<Integer>`) are all supported.
+
 Used types are parsed and transformed into links to class references in `ref` folder. Class member name can have a leading dot, but nothing behind it. If a parameter or return value does not specify a type, the type becomes `unknown`.
 
 If used together with a [header](#headers), the name of the header will become the name of the member.
@@ -313,12 +315,33 @@ When used as a type:
 - `unknown`: Refers to an unknown type.
 
 ### Class name redirects
-| Class name                                                                                                                   | Redirects to     |
-| `void`, `Void`                                                                                                               | [[/ref/Void]]    |
-| `boolean`, `Boolean`                                                                                                         | [[/ref/Boolean]] |
-| `number`, `Number`, `byte`, `short`, `int`, `long`, `float`, `double`, `Byte`, `Short`, `Integer`, `Long`, `Float`, `Double` | [[/ref/Number]]  |
-| `string`, `String`, `char`, `Character`                                                                                      | [[/ref/String]]  |
-| `id`, `ID`, `ResourceLocation`, `Identifier`                                                                                 | [[/ref/ID]]      |
+
+>>> #void
+`void`, `Void`
+<<<
+
+>>> #boolean
+`boolean`, `Boolean`
+<<<
+
+>>> #number
+`number`, `Number`, `byte`, `short`, `int`, `long`, `float`, `double`, `Byte`, `Short`, `Integer`, `Long`, `Float`, `Double`
+<<<
+
+>>> #string
+`string`, `String`, `char`, `Character`
+<<<
+
+>>> #id
+`id`, `ID`, `ResourceLocation`, `Identifier`
+<<<
+
+| Class name   | Redirects to     |
+| <#void>      | [[/ref/Void]]    |
+| <#boolean>   | [[/ref/Boolean]] |
+| <#number>    | [[/ref/Number]]  |
+| <#string>    | [[/ref/String]]  |
+| <#id>        | [[/ref/ID]]      |
 
 ### Examples
 
