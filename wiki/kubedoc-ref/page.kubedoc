@@ -104,9 +104,9 @@ Placeholder replacement happens before wiki syntax is processed, so the replacem
 >>> danger
 The following kubedoc:
 ```kubedoc
-\`\`\`js
+`​`​`js
 player.tell(`The entity is located at: $\{x}, $\{y}, $\{z}!`)
-\`\`\`
+`​`​`
 ```
 will be rendered as:
 ```js
@@ -118,9 +118,9 @@ Notice how `===` were added before and after the curly brackets - this is how ku
 >>> success
 To prevent placeholders from forming, escape the first curly bracket.
 ```kubedoc
-\`\`\`js
+`​`​`js
 player.tell(`The entity is located at: $\\{x}, $\\{y}, $\\{z}!`)
-\`\`\`
+`​`​`
 ```
 will be rendered as:
 ```js
