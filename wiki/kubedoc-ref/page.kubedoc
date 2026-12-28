@@ -113,7 +113,7 @@ Two kinds of highlights are supported:
 | `==Highlight==`         | ==Highlight==          |
 | `===Error highlight===` | ===Error highlight===  |
 
-The error highlight is internally generated, if a [placeholder](#placeholders) is not available.
+The error highlight is internally generated, if a [placeholder](#placeholders) or [variable block](#variable-blocks) is not available.
 
 ---
 
@@ -755,31 +755,31 @@ Simply inserts a horizontal rule.
 
 There are two kinds of lists: ordered and unordered. Unordered lists are marked with `-` (and not `*`). Ordered lists are marked `.` and are auto-numbered (and not `1.`, `2.`, etc.). There must be a space after `-` or `.` in order for list to form.
 
->>> ul-example
+>>> #ul-example
 ```kubedoc
 - Item
 - Another item
 - Yet another item
 ```
 <<<
->>> ul-render
+>>> #ul-render
 - Item
 - Another item
 - Yet another item
 <<<
->>> ol-example
+>>> #ol-example
 ```kubedoc
 . Item 1
 . Item 2
 . Item 3
 ```
 <<<
->>> ol-render
+>>> #ol-render
 . Item 1
 . Item 2
 . Item 3
 <<<
->>> nested-example
+>>> #nested-example
 ```kubedoc
 . Item 1
   . Subitem 1
@@ -791,7 +791,7 @@ There are two kinds of lists: ordered and unordered. Unordered lists are marked 
 . Item 3
 ```
 <<<
->>> nested-render
+>>> #nested-render
 . Item 1
   . Subitem 1
   . Subitem 2
