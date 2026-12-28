@@ -952,7 +952,6 @@ Similar to [MediaWiki-style links](#mediawiki-style-links), with the same page r
 [[[subpage]]]
 <<<
 
-
 | Syntax                               | Results in                     |
 | `\[[[/test]]]`                       | <#large-test-render>           |
 | `\[[[/fake-page]]]`                  | <#large-fake-page-render>      |
@@ -961,60 +960,89 @@ Similar to [MediaWiki-style links](#mediawiki-style-links), with the same page r
 | `\[[[$ServerEvents/basicCommand]]]`  | <#large-basic-command-render>  |
 | `\[[[subpage]]]`                     | <#large-subpage-render>        |
 
+Outside of the table:
+[[[$ID]]]+built-in+st+se+cl
+
 ### Badges
 
 All badges are hardcoded in server software itself.
 
->>> #large-test-render-st
-[[[/test]]]+st
-Used to denote an event available in startup scripts.
+>>> #st-desc
+`st`
+Denotes an event available in startup scripts.
 <<<
->>> #large-test-render-se
-[[[/test]]]+se
-Used to denote an event available in server scripts.
+>>> #se-desc
+`se`
+Denotes an event available in server scripts.
 <<<
->>> #large-test-render-cl
-[[[/test]]]+cl
-Used to denote an event available in client scripts.
+>>> #cl-desc
+`cl`
+Denotes an event available in startup scripts.
 <<<
->>> #large-test-render-hr
-[[[/test]]]+hr
+>>> #hr-desc
+`hr`
 Used to denote an event that has a result, that may be set by the event callback.
 <<<
->>> #large-test-render-ud
-[[[/test]]]+ud
+>>> #ud-desc
+`ud`
 Used to denote undocumented content.
 <<<
->>> #large-test-render-ad
-[[[/test]]]+ad
+>>> #ad-desc
+`ad`
 Used to denote pages that are part of KubeJS addons.
 <<<
->>> #large-test-render-built-in
-[[[/test]]]+built-in
+>>> #built-in-desc
+`built-in`
 Used to denote pages that are part of KubeJS.
 <<<
->>> #large-test-render-first-party
-[[[/test]]]+first-party
+>>> #first-party-desc
+`first-party`
 Used to denote pages that belong to 1st party addons (made by KubeJS developers)
 <<<
->>> #large-test-render-third-party
-[[[/test]]]+third-party
+>>> #third-party-desc
+`third-partyad`
 Used to denote pages that belong to 3rd party addons (not made by KubeJS developers)
 <<<
 
-
+>>> #large-test-render-st
+[[[/test]]]+st
+<<<
+>>> #large-test-render-se
+[[[/test]]]+se
+<<<
+>>> #large-test-render-cl
+[[[/test]]]+cl
+<<<
+>>> #large-test-render-hr
+[[[/test]]]+hr
+<<<
+>>> #large-test-render-ud
+[[[/test]]]+ud
+<<<
+>>> #large-test-render-ad
+[[[/test]]]+ad
+<<<
+>>> #large-test-render-built-in
+[[[/test]]]+built-in
+<<<
+>>> #large-test-render-first-party
+[[[/test]]]+first-party
+<<<
+>>> #large-test-render-third-party
+[[[/test]]]+third-party
+<<<
 
 >>> #result-in-test-title
 Results in (applied to [[/test]] page)
 <<<
 
-| Badge         | <#result-in-test-title>          |
-| `st`          | <#large-test-render-st>          |
-| `se`          | <#large-test-render-se>          |
-| `cl`          | <#large-test-render-cl>          |
-| `hr`          | <#large-test-render-hr>          |
-| `ud`          | <#large-test-render-ud>          |
-| `ad`          | <#large-test-render-ad>          |
-| `built-in`    | <#large-test-render-built-in>    |
-| `first-party` | <#large-test-render-first-party> |
-| `third-party` | <#large-test-render-third-party> |
+| Badge               | <#result-in-test-title>          |
+| <#st-desc>          | <#large-test-render-st>          |
+| <#se-desc>          | <#large-test-render-se>          |
+| <#cl-desc>          | <#large-test-render-cl>          |
+| <#hr-desc>          | <#large-test-render-hr>          |
+| <#ud-desc>          | <#large-test-render-ud>          |
+| <#ad-desc>          | <#large-test-render-ad>          |
+| <#built-in-desc>    | <#large-test-render-built-in>    |
+| <#first-party-desc> | <#large-test-render-first-party> |
+| <#third-party-desc> | <#large-test-render-third-party> |
