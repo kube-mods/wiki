@@ -41,36 +41,6 @@ console.log('Hello, world!')
 
 ---
 
-## Headers
-
-Kubedoc supports 3 levels of headers. Each header automatically generates an anchor and a reference to it in the left sidebar. If there are two headers with the same name, the generated anchor will have a number appended to it, starting with 2 - unlike Markdown, which starts with 1.
-Hover over the header. You'll see # appear to the left of the header - it links to this particular header.
-
-**Syntax**
-```kubedoc
-# Header 1
-
-## Header 2
-
-### Header 3
-
-### Header 3
-Note the auto-generated anchor name (`header-3-2`)
-```
-
-**Result**
-
-# Header 1
-
-## Header 2
-
-### Header 3
-
-### Header 3
-Note the auto-generated anchor name (`header-3-2`)
-
----
-
 ## Comments
 
 Kubedoc supports comments! `//` starts a line comment. There are no block comments. The comment is not rendered on the page.
@@ -500,6 +470,38 @@ When used as a type:
 
 # Block elements
 
+---
+
+## Headers
+
+Kubedoc supports 3 levels of headers. Each header automatically generates an anchor and a reference to it in the left sidebar. If there are two headers with the same name, the generated anchor will have a number appended to it, starting with 2 - unlike Markdown, which starts with 1.
+Hover over the header. You'll see # appear to the left of the header - it links to this particular header.
+
+**Syntax**
+```kubedoc
+# Header 1
+
+## Header 2
+
+### Header 3
+
+### Header 3
+Note the auto-generated anchor name (`header-3-2`)
+```
+
+**Result**
+
+# Header 1
+
+## Header 2
+
+### Header 3
+
+### Header 3
+Note the auto-generated anchor name (`header-3-2`)
+
+---
+
 ## Code blocks
 
 This wiki supports syntax highlighting for JavaScript and Java.
@@ -808,3 +810,98 @@ There are two kinds of lists: ordered and unordered. Unordered lists are marked 
 | <#nested-example> | <#nested-render> |
 
 ---
+
+## Tables
+
+Each row of the kubedoc table must start with `|`. After which, each `|` separates cells from each other. There may be only one line with one type of content used in a cell for the cell to render properly, unless a [variable block](#variable-blocks) is used to refer to a block of content.
+In kubedoc tables, the first row of a table is always considered to be a header.
+
+**Example**
+```kubedoc
+| Header 1 | Header 2 |
+| Cell 1   | Cell 2   |
+| Cell 3   | Cell 4   |
+```
+will be rendered as:
+
+| Header 1 | Header 2 |
+| Cell 1   | Cell 2   |
+| Cell 3   | Cell 4   |
+
+A table cell may also have properties defined - note that properties must be directly adjacent to the cell's first `|`, there may be no space between them:
+```kubedoc
+|[prop1=value1]
+|[prop1=value1,prop2=value2]
+```
+
+### `stretch`
+>>> warn
+Does not work as intended - it was intended to allow for disabling stretching tables to full width, however due to improper CSS, table width is of maximum table content regardless of this setting.
+<<<
+
+Specifies, whether tables will stretch to full width of the article. `true` by default. Any other value will disable stretch. This property must be set on the first cell of the first row.
+
+**Example**
+```kubedoc
+|[stretch=true] Header 1 | Header 2 |
+| Cell 1                 | Cell 2   |
+
+|[stretch=false] Header 1 | Header 2 |
+| Cell 1                  | Cell 2   |
+```
+will be rendered as:
+
+|[stretch=true] Header 1 | Header 2 |
+| Cell 1                 | Cell 2   |
+
+|[stretch=false] Header 1 | Header 2 |
+| Cell 1                  | Cell 2   |
+
+### `merge`
+
+Will set the column span of the cell. The value should be an integer 1 or greater.
+
+**Example**
+```kubedoc
+| Header 1 | Header 2 | Header 3 |
+| Cell 1   |[merge=2] Cell 2     |
+```
+will be rendered as:
+| Header 1 | Header 2 | Header 3 |
+| Cell 1   |[merge=2] Cell 2     |
+
+### `align`
+
+Aligns text in the cell. `center` will align text to center. `right` will align text to the right. Any other value will align text to the left.
+
+**Example**
+```kubedoc
+| Header                       |
+| Aligned left                 |
+|[align=center] Aligned center |
+|[align=right] Aligned right   |
+```
+will be rendered as:
+| Header                       |
+| Aligned left                 |
+|[align=center] Aligned center |
+|[align=right] Aligned right   |
+
+### `bg`
+
+Sets the background color of the cell. The color may be one of: `red`, `orange`, `yellow`, `green`, `blue`, `purple`, `magenta` or specified as a named CSS color or hex CSS color. If the `#RRGGBB` format is used, text color will be set to either white or black, depending on what contrasts better with the cell color.
+
+**Example**
+```kubedoc
+| Header                     |
+|[bg=yellow] Yellow          |
+|[bg=magenta] Magenta        |
+|[bg=#FF99AA] Bright color   |
+|[bg=#221144] Dark color     |
+```
+will be rendered as:
+| Header                     |
+|[bg=yellow] Yellow          |
+|[bg=magenta] Magenta        |
+|[bg=#FF99AA] Bright color   |
+|[bg=#221144] Dark color     |
