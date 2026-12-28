@@ -1,0 +1,1048 @@
+Kubedoc is the custom wiki language used to write articles on this wiki. It is similar to Markdown, but not all features are 1:1 compatible with Markdown.
+
+>>> #variable-block-example
+// In the codeblocks describing kubedoc, zero-width space is used in order for backticks to not open/close code blocks.
+```kubedoc
+>>> #cell-contents
+Some cool JS code below!
+`​`​`js
+console.log('Hello, world!')
+`​`​`
+<<<
+
+| Title            |
+| <#cell-contents> |
+```
+
+will be rendered as:
+
+>>> #cell-contents
+Some cool JS code below!
+```js
+console.log('Hello, world!')
+```
+<<<
+
+| Title            |
+| <#cell-contents> |
+<<<
+
+
+# Inline elements
+
+## Basic formatting
+
+| Syntax                  | Results in            |
+| `*Italic*`              | *Italic*              |
+| `**Bold**`              | **Bold**              |
+| `***Bold and italic***` | ***Bold and italic*** |
+| `__Underline__`         | __Underline__         |
+| `~~Strikethrough~~`     | ~~Strikethrough~~     |
+
+---
+
+## Comments
+
+Kubedoc supports comments! `//` starts a line comment. There are no block comments. The comment is not rendered on the page.
+
+**Example**
+```kubedoc
+Article stuff // Commenting something...
+```
+gets rendered as:
+Article stuff // Commenting something...
+
+---
+
+// Technically, that's a block element, but to make it more concise, comment with no text before it lands here as well.
+```kubedoc
+// Commenting something...
+```
+won't get rendered at all.
+
+---
+
+## Line break
+
+Kubedoc does not support HTML tags. It does however supports a `<br>` element that inserts a new line.
+
+**Example**
+```kubedoc
+Line one<br>Line two
+```
+will be rendered as:
+Line one<br>Line two
+
+---
+
+## Highlights
+
+Two kinds of highlights are supported:
+
+| Syntax                  | Results in             |
+| `==Highlight==`         | ==Highlight==          |
+| `===Error highlight===` | ===Error highlight===  |
+
+The error highlight is internally generated, if a [placeholder](#placeholders) or [variable block](#variable-blocks) is not available.
+
+---
+
+## Inline code blocks
+
+Unlike Markdown, Kubedoc supports syntax highlighting in inline code blocks. This is done by putting the language code in square brackets (for example `\[js]`) before the contents of the code block. The square brackets may be escaped with `\\` to prevent this from happening. The backticks themselves may be escaped to prevent forming the code block where they aren't desired.
+
+| Syntax                                                     | Results in                                             |
+| `\`Hello, world!\``                                        | `Hello, world!`                                        |
+| `\`[js]console.log('Hello, world!')\``                     | `[js]console.log('Hello, world!')`                     |
+| `\`[java]public class AbstractSingletonProxyFactoryBean\`` | `[java]public class AbstractSingletonProxyFactoryBean` |
+| `\`\\[js]\``                                               | `\[js]`                                                |
+| `\\\`Not a code block\\\``                                 | \`Not a code block\`                                   |
+
+---
+
+## Placeholders
+
+Placeholders specified in the article (like `\{hello}`) are replaced with a string corresponding to the placeholder name specified in a language specific `.yml` file (for example, `en.yml` for English). The placeholders are searched for in order:
+. The user language's `.yml` file corresponding to the article,
+. The `en.yml` file corresponding to the article,
+. `global.yml`.
+If no placeholder is found, the placeholder is internally escaped and wrapped in `===` (error highlight).
+
+| Syntax                  | Results in           |
+| `\{hello}`              | {hello}              |
+| `\{code}`               | {code}               |
+| `\{no}`                 | {no}                 |
+| `\{yes}`                | {yes}                |
+| `\{bogus-non-existent}` | {bogus-non-existent} |
+| `\\\{escaped}`          | \{escaped}           |
+
+Valid placeholder names must start with an ASCII letter of any case. After which, any ASCII alphanumeric character, `_` and `-` are valid.
+
+These will be replaced with placeholders, as the following are valid placeholder names:
+- `\{MyCoolPlaceholder}`
+- `\{my-cool-placeholder}`
+- `\{my_cool_placeholder}`
+- `\{The12Eggs}`
+
+These won't be replaced by placeholders, as the following aren't valid placeholder names:
+- `{event.entity}`
+- `{My cool placeholder}`
+- `{102Dalmatians}`
+- `{-skewer-}`
+- `{__oOo__}`
+
+Placeholder replacement happens before wiki syntax is processed, so the replacement is not context-aware. Keep this in mind when writing code examples, especially those involving template literals.
+
+// In the codeblocks describing kubedoc, zero-width space is used in order for backticks to not open/close code blocks.
+>>> danger
+The following kubedoc:
+```kubedoc
+`​`​`js
+player.tell(`The entity is located at: $\{x}, $\{y}, $\{z}!`)
+`​`​`
+```
+will be rendered as:
+```js
+player.tell(`The entity is located at: ${x}, ${y}, ${z}!`)
+```
+Notice how `===` were added before and after the curly brackets - this is how kubedoc parser highlights missing placeholders. 
+<<<
+
+>>> success
+To prevent placeholders from forming, escape the first curly bracket.
+```kubedoc
+`​`​`js
+player.tell(`The entity is located at: $\\{x}, $\\{y}, $\\{z}!`)
+`​`​`
+```
+will be rendered as:
+```js
+player.tell(`The entity is located at: $\{x}, $\{y}, $\{z}!`)
+```
+<<<
+
+---
+
+## Links and embeds
+
+### Markdown-style links
+Markdown-style links are meant to be used to link outside of this wiki, but can be also used to link to a specific anchor in an article.
+
+| Syntax                                                      | Results in                                               |
+| `\[example dot com](https://example.com/)`                  | [example dot com](https://example.com/)                  |
+| `\[Placeholders](#placeholders)`                            | [Placeholders](#placeholders)                            |
+| `\[Adding recipes](/wiki/tutorials/recipes#adding-recipes)` | [Adding recipes](/wiki/tutorials/recipes#adding-recipes) |
+
+---
+
+### MediaWiki-style links
+
+MediaWiki-style links are meant to link to articles inside of the wiki. These links don't support linking to anchors, but they will gain a popup displaying the subtitle of the article when hovered on. They will also verify, whether the page actually exists on the wiki.
+
+>>> #classref
+#[[red|Not recommended]] - this kind of link makes assumptions about the shape of the wiki.<br>If path starts with `$`, the link will refer to a class reference in `ref` folder. [Redirects](#class-name-redirects) will apply if applicable. If there's no such class reference, the link will refer to the article in `events` folder.
+<<<
+
+The page is located as follows:
+. `.` refers to this page.
+. <#classref>
+. If the name does not start with `/`, the link will refer to a subpage contained within this page's folder.
+. If the name does start with `/`, the link will refer to a page at the provided address. `wiki` is considered to be the root folder.
+
+| Syntax                             | Results in                     |
+| `\[[/test]]`                       | [[/test]]                      |
+| `\[[/fake-page]]`                  | [[/fake-page]]                 |
+| `\[[$void]]`                       | [[$void]]                      |
+| `\[[$ID]]`                         | [[$ID]]                        |
+| `\[[$ServerEvents/basicCommand]]`  | [[$ServerEvents/basicCommand]] |
+| `\[[subpage]]`                     | [[subpage]]                    |
+| `\[[/test|See this page]]`         | [[/test|See this page]]        |
+
+---
+
+### Media
+
+Can be used to link to media (image or video). If the path does not start with a slash, the file is found in the same folder as the article. Otherwise, the `wiki` folder is considered to be the root. Can also have a description (alternative text) attached to it.
+
+| Syntax                                                          | Results in                                                    |
+| `![[test.png]]`                                                 | ![[test.png]]                                                 |
+| `![[test.png|Very inspirational image]]`                        | ![[test.png|Very inspirational image]]                        |
+| `![[fireworks.mp4|Fireworks!]]`                                 | ![[fireworks.mp4|Fireworks!]]                                 |
+| `![[/other/hall-of-fame/support/slv.png|Silver Support badge]]` | ![[/other/hall-of-fame/support/slv.png|Silver Support badge]] |
+
+---
+
+### Emoji
+
+An inline image.
+
+```kubedoc
+![[emoji:/other/hall-of-fame/support/slv.png|Silver Support badge]] Silver Support
+```
+
+will be rendered as:
+![[emoji:/other/hall-of-fame/support/slv.png|Silver Support badge]] Silver Support
+
+---
+
+### YouTube videos
+
+Can be used to embed a YouTube video inside of article. Syntax similar to [image](#image), except the path must start with `youtube:`, followed by the video ID.
+
+| Syntax                                 | Results in                           |
+| `![[youtube:YAAHW7AZx48]]`             | ![[youtube:YAAHW7AZx48]]             |
+| `![[youtube:7HNuh_KCHM0|It's water.]]` | ![[youtube:7HNuh_KCHM0|It's water.]] |
+
+---
+
+## Text color
+
+Can be used to color text within itself. Takes two parameters: the color and the text, separated by `|`. The color may be one of: `red`, `orange`, `yellow`, `green`, `blue`, `purple`, `magenta`, or color in any CSS format. If the color string is empty, the resulting text is transparent.
+
+| Syntax                      | Results in                |
+| `#[[red|Red text]]`         | #[[red|Red text]]         |
+| `#[[orange|Orange text]]`   | #[[orange|Orange text]]   |
+| `#[[yellow|Yellow text]]`   | #[[yellow|Yellow text]]   |
+| `#[[green|Green text]]`     | #[[green|Green text]]     |
+| `#[[blue|Blue text]]`       | #[[blue|Blue text]]       |
+| `#[[purple|Purple text]]`   | #[[purple|Purple text]]   |
+| `#[[magenta|Magenta text]]` | #[[magenta|Magenta text]] |
+| `#[[|Transparent text]]`    | #[[|Transparent text]]    |
+| `#[[#FDCAB9|Cool color]]`   | #[[#FDCAB9|Cool color]]   |
+
+---
+
+## Variable block reference
+
+Embeds content from a variable block into the page. For a `#cell-contents` variable block, the reference will be `<#cell-contents>`. As the variable block reference is an inline element, it can be used to insert blocks of content in places that usually only accept a single line (for example tables).
+
+<#variable-block-example>
+
+---
+
+## Special references
+
+These references are hardcoded into the wiki server software itself:
+
+>>> #event-list
+### `<#$event-list>`
+<<<
+
+>>> #event-list-description
+Displays a list of events.
+See [[/events]] for example of usage.
+<<<
+
+| <#event-list>             |
+| <#event-list-description> |
+
+---
+
+>>> #st-s
+### `<#$st-s>`
+<<<
+
+>>> #st-s-description
+Displays a stylized link to `folder-structure/startup-scripts` article.
+<#$st-s>
+<<<
+
+| <#st-s>             |
+| <#st-s-description> |
+
+---
+
+>>> #se-s
+### `<#$se-s>`
+<<<
+
+>>> #se-s-description
+Displays a stylized link to `folder-structure/server-scripts` article.
+<#$se-s>
+<<<
+
+| <#se-s>             |
+| <#se-s-description> |
+
+---
+
+>>> #cl-s
+### `<#$cl-s>`
+<<<
+
+>>> #cl-s-description
+Displays a stylized link to `folder-structure/client-scripts` article.
+<#$cl-s>
+<<<
+
+| <#cl-s>             |
+| <#cl-s-description> |
+
+---
+
+>>> #preview-list
+### `<#$preview-list>`
+<<<
+
+>>> #preview-list-description
+A list of PR previews.
+See [[/preview]] for example of usage.
+<<<
+
+| <#preview-list>             |
+| <#preview-list-description> |
+
+---
+
+>>> #hof-main-devs
+### `<#$hof-main-devs>`
+<<<
+
+>>> #hof-main-devs-description
+Hall of fame: Main devs (unfinished)
+<#$hof-main-devs>
+<<<
+
+| <#hof-main-devs>             |
+| <#hof-main-devs-description> |
+
+---
+
+>>> #hof-contributors
+### `<#$hof-contributors>`
+<<<
+
+>>> #hof-contributors-description
+Hall of fame: Contributors (unfinished)
+<#$hof-contributors>
+<<<
+
+| <#hof-contributors>             |
+| <#hof-contributors-description> |
+
+---
+
+>>> #hof-wiki-contributors
+### `<#$hof-wiki-contributors>`
+<<<
+
+>>> #hof-wiki-contributors-description
+Hall of fame: Wiki contributors (unfinished)
+<#$hof-wiki-contributors>
+
+
+<<<
+
+| <#hof-wiki-contributors>             |
+| <#hof-wiki-contributors-description> |
+
+---
+
+>>> #hof-addon-developers
+### `<#$hof-addon-developers>`
+<<<
+
+>>> #hof-addon-developers-description
+Hall of fame: Addon developers (unfinished)
+<#$hof-addon-developers>
+
+<<<
+
+| <#hof-addon-developers>             |
+| <#hof-addon-developers-description> |
+
+---
+
+## Class member
+
+>>> danger
+Deprecated:
+- This element makes assumptions about the shape of the wiki.
+- TypeScript-like syntax is proven to be confusing for beginners, as beginners confuse `name: Type` parameter syntax with object member syntax.
+- Much of the functionality of this element is degraded: Nowadays the component isn't syntax highlighted, types don't link anywhere.
+<<<
+
+Describes a class member (field or method) using TypeScript-like syntax:
+```
+fieldName: FieldType
+methodName(param1: Param1Type, param2?: Param2Type): ReturnType
+```
+
+Types must be described like in Java: primitive types (`int`), class types (`ResourceLocation`), array types (`String[]`) and generic types (`Supplier<Integer>`) are all supported.
+
+A parameter can be marked as optional by putting `?` before `:` separating parameter name from type.
+
+// Used types are parsed and transformed into links to class references in `ref` folder.
+// At least that used to be the case - nowadays no links are generated.
+
+Class member name can have a leading dot, but nothing behind it. If a parameter does not specify a type, the type becomes `unknown`.
+
+If used together with a [header](#headers), the name of the header will become the name of the member.
+
+**Example**
+
+### $$displayName(name: Component): self
+
+### Special names
+When used as a type:
+- `self`: Refers to the class that defines the member (used to describe builder method return values)
+- `unknown`: Refers to an unknown type.
+
+### Class name redirects
+
+>>> #void
+`void`, `Void`
+<<<
+
+>>> #boolean
+`boolean`, `Boolean`
+<<<
+
+>>> #number
+`number`, `Number`, `byte`, `short`, `int`, `long`, `float`, `double`, `Byte`, `Short`, `Integer`, `Long`, `Float`, `Double`
+<<<
+
+>>> #string
+`string`, `String`, `char`, `Character`
+<<<
+
+>>> #id
+`id`, `ID`, `ResourceLocation`, `Identifier`
+<<<
+
+| Class name   | Redirects to     |
+| <#void>      | [[/ref/Void]]    |
+| <#boolean>   | [[/ref/Boolean]] |
+| <#number>    | [[/ref/Number]]  |
+| <#string>    | [[/ref/String]]  |
+| <#id>        | [[/ref/ID]]      |
+
+### Examples
+
+| Syntax                                                                                         | Results in                                                                                   |
+| `$$displayName(name: Component): self`                                                         | $$displayName(name: Component): self                                                         |
+| `$$displayName(name: Component)`                                                               | $$displayName(name: Component)                                                               |
+| `$$displayName(name): self`                                                                    | $$displayName(name): self                                                                    |
+| `$$.displayName(name: Component): self`                                                        | $$.displayName(name: Component): self                                                        |
+| `$$.distanceToSqr(position: Vec3): double`                                                     | $$.distanceToSqr(position: Vec3): double                                                     |
+| `$$field: Entity`                                                                              | $$field: Entity                                                                              |
+| `$$isInFluidType(predicate: BiPredicate<FluidType, Double>, isForAllTypes?: boolean): boolean` | $$isInFluidType(predicate: BiPredicate<FluidType, Double>, isForAllTypes?: boolean): boolean |
+
+# Block elements
+
+---
+
+## Headers
+
+Kubedoc supports 3 levels of headers. Each header automatically generates an anchor and a reference to it in the left sidebar. If there are two headers with the same name, the generated anchor will have a number appended to it, starting with 2 - unlike Markdown, which starts with 1.
+Hover over the header. You'll see # appear to the left of the header - it links to this particular header.
+
+**Syntax**
+```kubedoc
+# Header 1
+
+## Header 2
+
+### Header 3
+
+### Header 3
+Note the auto-generated anchor name (`header-3-2`)
+```
+
+**Result**
+
+# Header 1
+
+## Header 2
+
+### Header 3
+
+### Header 3
+Note the auto-generated anchor name (`header-3-2`)
+
+---
+
+## Code blocks
+
+This wiki supports syntax highlighting for JavaScript and Java.
+
+**Examples**
+
+>>> warn
+Examples involving codeblock syntax use zero-width spaces between backticks to prevent code blocks from forming, thus the examples can't be copy-pasted plainly. Remove zero-width spaces in order to make the examples work.
+<<<
+
+```kubedoc
+`​`​`js
+ServerEvents.recipes(event => {
+	event.shaped('minecraft:diamond', [
+		'CCC',
+		'CCC',
+		'CCC'
+	], {
+		C: 'minecraft:coal_block'
+	})
+})
+`​`​`
+```
+will be rendered as:
+```js
+ServerEvents.recipes(event => {
+	event.shaped('minecraft:diamond', [
+		'CCC',
+		'CCC',
+		'CCC'
+	], {
+		C: 'minecraft:coal_block'
+	})
+})
+```
+
+---
+
+```kubedoc
+`​`​`java
+public class Greeter {
+	@NotNull
+	private final String name;
+
+	public Greeter(@NotNull String name) {
+		this.name = name;
+	}
+
+	public void greet() {
+		System.out.println("Hello, " + name + "!")
+	}
+}
+`​`​`
+```
+will be rendered as:
+```java
+public class Greeter {
+	@NotNull
+	private final String name;
+
+	public Greeter(@NotNull String name) {
+		this.name = name;
+	}
+
+	public void greet() {
+		System.out.println("Hello, " + name + "!")
+	}
+}
+```
+
+---
+
+## Disclosure widget
+
+(or "dropdown list", "spoiler block", etc.)
+
+Useful for hiding less relevant info from the user unless the user clicks on the disclosure widget to expand it. `|>` opens the widget. Text on the same line as `|>` appears in the summary of the widget. `<|` closes the widget. Contents between `|>` and `<|` are the details hidden by default. You can add `+` after `|>` (`|>+`) to make the widget open by default.
+
+**Examples**
+
+```kubedoc
+|> Lipsum
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus lacus ipsum, placerat pellentesque lectus vitae, euismod vehicula sapien. Vivamus orci mi, fringilla sit amet euismod non, ornare non massa. Pellentesque consequat viverra dui ac interdum. Pellentesque gravida ligula mi, vitae posuere ex sagittis eu. Mauris malesuada accumsan dolor in varius. Cras feugiat magna sit amet pellentesque egestas.
+<|
+```
+will be rendered as:
+|> Lipsum
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus lacus ipsum, placerat pellentesque lectus vitae, euismod vehicula sapien. Vivamus orci mi, fringilla sit amet euismod non, ornare non massa. Pellentesque consequat viverra dui ac interdum. Pellentesque gravida ligula mi, vitae posuere ex sagittis eu. Mauris malesuada accumsan dolor in varius. Cras feugiat magna sit amet pellentesque egestas.
+<|
+
+---
+
+```kubedoc
+|>+ I'm open by default!
+Awesone game design!
+Right there!
+<|
+```
+will be rendered as:
+
+|>+ I'm open by default!
+Awesone game design!
+Right there!
+<|
+
+---
+## Tabs
+
+Useful for grouping similar information together, where the reader needs to see only one of the options at a time - for example scripts made for different versions of Minecraft. Syntax similar to [disclosure widget](#disclosure-widget), except that it chains multiple disclosure widgets together. There may be only one tab opened with `|>+` at a time - that tab is selected by default. If there are no open by default tabs, the first tab is open by default.
+
+**Examples**
+
+```kubedoc
+|> Tab 1 name
+Content of tab 1
+<||> Tab 2 name
+Content of tab 2
+<||> Tab 3 name
+Content of tab 3
+<|
+```
+will be rendered as:
+|> Tab 1 name
+Content of tab 1
+<||> Tab 2 name
+Content of tab 2
+<||> Tab 3 name
+Content of tab 3
+<|
+
+---
+
+```kubedoc
+|> Tab 1 name
+Content of tab 1
+<||>+ Tab 2 name
+Content of tab 2 (open by default)
+<||> Tab 3 name
+Content of tab 3
+<|
+```
+will be rendered as:
+|> Tab 1 name
+Content of tab 1
+<||>+ Tab 2 name
+Content of tab 2 (open by default)
+<||> Tab 3 name
+Content of tab 3
+<|
+
+---
+
+## Callouts
+
+(or asides)
+
+Allow you to put emphasis on some important info.
+
+The general syntax for callouts is:
+```kubedoc
+>>> <type>
+Callout content
+<<<
+```
+where `<type>` depends on the type of the callout.
+
+>>> #info-type
+`i` or `info`
+<<<
+>>> #info-render
+>>> info
+Info callout
+<<<
+<<<
+
+>>> #success-type
+`s` or `success`
+<<<
+>>> #success-render
+>>> success
+Success callout
+<<<
+<<<
+
+>>> #warning-type
+`w`, `warn` or `warning`
+<<<
+>>> #warning-render
+>>> warning
+Warning callout
+<<<
+<<<
+
+>>> #danger-type
+`d` or `danger`
+<<<
+>>> #danger-render
+>>> danger
+Danger callout
+<<<
+<<<
+
+>>> #quote-type
+Any other type not starting with `#`, or not specified
+<<<
+>>> #quote-render
+>>>
+Quote callout
+<<<
+<<<
+
+| Callout type    | Renders as        |
+| <#info-type>    | <#info-render>    |
+| <#success-type> | <#success-render> |
+| <#warning-type> | <#warning-render> |
+| <#danger-type>  | <#danger-render>  |
+| <#quote-type>   | <#quote-render>   |
+
+## Variable blocks
+
+Variable blocks allow you to create reusable blocks of content, that may be inserted even in places, that normally expect a single line (for example, tables).
+Variable blocks are not rendered by themselves, but when a [variable block reference](#variable-block-reference) is used to refer to this variable block, the contents of variable block will be inserted in place of a variable block reference.
+
+Syntax similar to that of [callouts](#callouts), except that the type used starts with `#`.
+
+```kubedoc
+>>> #<name>
+Variable block content
+<<<
+```
+where `<name>` is any string.
+
+**Example**
+
+<#variable-block-example>
+
+---
+
+## Horizontal rule
+
+Simply inserts a horizontal rule.
+
+>>> #hr
+---
+<<<
+
+| Syntax | Renders as |
+| `---`  | <#hr>      |
+
+---
+
+## Lists
+
+There are two kinds of lists: ordered and unordered. Unordered lists are marked with `-` (and not `*`). Ordered lists are marked `.` and are auto-numbered (and not `1.`, `2.`, etc.). There must be a space after `-` or `.` in order for list to form.
+
+>>> #ul-example
+```kubedoc
+- Item
+- Another item
+- Yet another item
+```
+<<<
+>>> #ul-render
+- Item
+- Another item
+- Yet another item
+<<<
+>>> #ol-example
+```kubedoc
+. Item 1
+. Item 2
+. Item 3
+```
+<<<
+>>> #ol-render
+. Item 1
+. Item 2
+. Item 3
+<<<
+>>> #nested-example
+```kubedoc
+. Item 1
+  . Subitem 1
+  . Subitem 2
+    - Thing
+    - Another thing
+  . Subitem 3
+. Item 2
+. Item 3
+```
+<<<
+>>> #nested-render
+. Item 1
+  . Subitem 1
+  . Subitem 2
+    - Thing
+    - Another thing
+  . Subitem 3
+. Item 2
+. Item 3
+<<<
+
+| Syntax            | Renders as       |
+| <#ul-example>     | <#ul-render>     |
+| <#ol-example>     | <#ol-render>     |
+| <#nested-example> | <#nested-render> |
+
+---
+
+## Tables
+
+Each row of the kubedoc table must start with `|`. After which, each `|` separates cells from each other. There may be only one line with one type of content used in a cell for the cell to render properly, unless a [variable block](#variable-blocks) is used to refer to a block of content.
+In kubedoc tables, the first row of a table is always considered to be a header.
+
+**Example**
+```kubedoc
+| Header 1 | Header 2 |
+| Cell 1   | Cell 2   |
+| Cell 3   | Cell 4   |
+```
+will be rendered as:
+
+| Header 1 | Header 2 |
+| Cell 1   | Cell 2   |
+| Cell 3   | Cell 4   |
+
+A table cell may also have properties defined - note that properties must be directly adjacent to the cell's first `|`, there may be no space between them:
+```kubedoc
+|[prop1=value1]
+|[prop1=value1,prop2=value2]
+```
+
+## Table properties
+
+### `merge`
+
+Will set the column span of the cell. The value should be an integer 1 or greater.
+
+**Example**
+```kubedoc
+| Header 1 | Header 2 | Header 3 |
+| Cell 1   |[merge=2] Cell 2     |
+```
+will be rendered as:
+| Header 1 | Header 2 | Header 3 |
+| Cell 1   |[merge=2] Cell 2     |
+
+---
+
+### `bg`
+
+Sets the background color of the cell. The color may be one of: `red`, `orange`, `yellow`, `green`, `blue`, `purple`, `magenta` or specified as a named CSS color or hex CSS color. If the `#RRGGBB` format is used, text color will be set to either white or black, depending on what contrasts better with the cell color.
+
+>>> info
+In articles, use `#RRGGBB` format only.
+<<<
+
+**Example**
+```kubedoc
+| Header                     |
+|[bg=yellow] Yellow          |
+|[bg=magenta] Magenta        |
+|[bg=#FFCCFF] Bright color   |
+|[bg=#221144] Dark color     |
+```
+will be rendered as:
+| Header                     |
+|[bg=yellow] Yellow          |
+|[bg=magenta] Magenta        |
+|[bg=#FFCCFF] Bright color   |
+|[bg=#221144] Dark color     |
+
+---
+
+### `stretch`
+>>> warn
+Does not work as intended - it was intended to allow for disabling stretching tables to full width, however due to improper CSS, table width is of maximum table content regardless of this setting.
+<<<
+
+Specifies, whether tables will stretch to full width of the article. `true` by default. Any other value will disable stretch. This property must be set on the first cell of the first row.
+
+**Example**
+```kubedoc
+|[stretch=true] Header 1 | Header 2 |
+| Cell 1                 | Cell 2   |
+
+|[stretch=false] Header 1 | Header 2 |
+| Cell 1                  | Cell 2   |
+```
+will be rendered as:
+
+|[stretch=true] Header 1 | Header 2 |
+| Cell 1                 | Cell 2   |
+
+|[stretch=false] Header 1 | Header 2 |
+| Cell 1                  | Cell 2   |
+
+---
+
+### `align`
+
+>>> danger
+Not implemented yet!
+<<<
+
+Aligns text in the cell. `center` will align text to center. `right` will align text to the right. Any other value will align text to the left.
+
+**Example**
+```kubedoc
+| Very long header, just to make it long enough |
+| Aligned left                                  |
+|[align=center] Aligned center                  |
+|[align=right] Aligned right                    |
+```
+will be rendered as:
+| Very long header, just to make it long enough |
+| Aligned left                                  |
+|[align=center] Aligned center                  |
+|[align=right] Aligned right                    |
+
+---
+
+## Large page links
+
+Similar to [MediaWiki-style links](#mediawiki-style-links), with the same page resolution method, expect that they are rendered as a large card. They also support [badges](#badges). To add badges, add `+` after `]]]`, followed by specific strings.
+
+>>> #large-test-render
+[[[/test]]]
+<<<
+
+>>> #large-fake-page-render
+[[[/fake-page]]]
+<<<
+
+>>> #large-void-render
+[[[$void]]]+ud
+<<<
+
+>>> #large-id-render
+[[[$ID]]]+built-in+st+se+cl
+<<<
+
+>>> #large-basic-command-render
+[[[$ServerEvents/basicCommand]]]
+<<<
+
+>>> #large-subpage-render
+[[[subpage]]]
+<<<
+
+| Syntax                               | Results in                     |
+| `\[[[/test]]]`                       | <#large-test-render>           |
+| `\[[[/fake-page]]]`                  | <#large-fake-page-render>      |
+| `\[[[$void]]]+ud`                    | <#large-void-render>           |
+| `\[[[$ID]]]+built-in+st+se+cl`       | <#large-id-render>             |
+| `\[[[$ServerEvents/basicCommand]]]`  | <#large-basic-command-render>  |
+| `\[[[subpage]]]`                     | <#large-subpage-render>        |
+
+Outside of the table:
+[[[$ID]]]+built-in+st+se+cl
+
+### Badges
+
+All badges are hardcoded in server software itself.
+
+>>> #st-desc
+`st`
+Denotes an event available in startup scripts.
+<<<
+>>> #se-desc
+`se`
+Denotes an event available in server scripts.
+<<<
+>>> #cl-desc
+`cl`
+Denotes an event available in startup scripts.
+<<<
+>>> #hr-desc
+`hr`
+Used to denote an event that has a result, that may be set by the event callback.
+<<<
+>>> #ud-desc
+`ud`
+Used to denote undocumented content.
+<<<
+>>> #ad-desc
+`ad`
+Used to denote pages that are part of KubeJS addons.
+<<<
+>>> #built-in-desc
+`built-in`
+Used to denote pages that are part of KubeJS.
+<<<
+>>> #first-party-desc
+`first-party`
+Used to denote pages that belong to 1st party addons (made by KubeJS developers)
+<<<
+>>> #third-party-desc
+`third-partyad`
+Used to denote pages that belong to 3rd party addons (not made by KubeJS developers)
+<<<
+
+>>> #large-test-render-st
+[[[/test]]]+st
+<<<
+>>> #large-test-render-se
+[[[/test]]]+se
+<<<
+>>> #large-test-render-cl
+[[[/test]]]+cl
+<<<
+>>> #large-test-render-hr
+[[[/test]]]+hr
+<<<
+>>> #large-test-render-ud
+[[[/test]]]+ud
+<<<
+>>> #large-test-render-ad
+[[[/test]]]+ad
+<<<
+>>> #large-test-render-built-in
+[[[/test]]]+built-in
+<<<
+>>> #large-test-render-first-party
+[[[/test]]]+first-party
+<<<
+>>> #large-test-render-third-party
+[[[/test]]]+third-party
+<<<
+
+>>> #result-in-test-title
+Results in (applied to [[/test]] page)
+<<<
+
+| Badge               | <#result-in-test-title>          |
+| <#st-desc>          | <#large-test-render-st>          |
+| <#se-desc>          | <#large-test-render-se>          |
+| <#cl-desc>          | <#large-test-render-cl>          |
+| <#hr-desc>          | <#large-test-render-hr>          |
+| <#ud-desc>          | <#large-test-render-ud>          |
+| <#ad-desc>          | <#large-test-render-ad>          |
+| <#built-in-desc>    | <#large-test-render-built-in>    |
+| <#first-party-desc> | <#large-test-render-first-party> |
+| <#third-party-desc> | <#large-test-render-third-party> |
