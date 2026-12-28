@@ -1,5 +1,33 @@
 Kubedoc is the custom wiki language used to write articles on this wiki. It is similar to Markdown, but not all features are 1:1 compatible with Markdown.
 
+>>> #variable-block-example
+// In the codeblocks describing kubedoc, zero-width space is used in order for backticks to not open/close code blocks.
+```kubedoc
+>>> #cell-contents
+Some cool JS code below!
+`​`​`js
+console.log('Hello, world!')
+`​`​`
+<<<
+
+| Title            |
+| <#cell-contents> |
+```
+
+will be rendered as:
+
+>>> #cell-contents
+Some cool JS code below!
+```js
+console.log('Hello, world!')
+```
+<<<
+
+| Title            |
+| <#cell-contents> |
+<<<
+
+
 # Inline elements
 
 ## Basic formatting
@@ -175,6 +203,8 @@ Markdown-style links are meant to be used to link outside of this wiki, but can 
 | `\[Placeholders](#placeholders)`                            | [Placeholders](#placeholders)                            |
 | `\[Adding recipes](/wiki/tutorials/recipes#adding-recipes)` | [Adding recipes](/wiki/tutorials/recipes#adding-recipes) |
 
+---
+
 ### MediaWiki-style links
 
 MediaWiki-style links are meant to link to articles inside of the wiki. These links don't support linking to anchors, but they will gain a popup displaying the subtitle of the article when hovered on. They will also verify, whether the page actually exists on the wiki.
@@ -198,6 +228,8 @@ The page is located as follows:
 | `\[[subpage]]`                     | [[subpage]]                    |
 | `\[[/test|See this page]]`         | [[/test|See this page]]        |
 
+---
+
 ### Media
 
 Can be used to link to media (image or video). If the path does not start with a slash, the file is found in the same folder as the article. Otherwise, the `wiki` folder is considered to be the root. Can also have a description (alternative text) attached to it.
@@ -207,6 +239,8 @@ Can be used to link to media (image or video). If the path does not start with a
 | `![[test.png|Very inspirational image]]`                        | ![[test.png|Very inspirational image]]                        |
 | `![[fireworks.mp4|Fireworks!]]`                                 | ![[fireworks.mp4|Fireworks!]]                                 |
 | `![[/other/hall-of-fame/support/slv.png|Silver Support badge]]` | ![[/other/hall-of-fame/support/slv.png|Silver Support badge]] |
+
+---
 
 ### Emoji
 
@@ -219,6 +253,8 @@ An inline image.
 will be rendered as:
 ![[emoji:/other/hall-of-fame/support/slv.png|Silver Support badge]] Silver Support
 
+---
+
 ### YouTube videos
 
 Can be used to embed a YouTube video inside of article. Syntax similar to [image](#image), except the path must start with `youtube:`, followed by the video ID.
@@ -226,6 +262,8 @@ Can be used to embed a YouTube video inside of article. Syntax similar to [image
 | Syntax                                 | Results in                           |
 | `![[youtube:YAAHW7AZx48]]`             | ![[youtube:YAAHW7AZx48]]             |
 | `![[youtube:7HNuh_KCHM0|It's water.]]` | ![[youtube:7HNuh_KCHM0|It's water.]] |
+
+---
 
 ## Text color
 
@@ -242,34 +280,15 @@ Can be used to color text within itself. Takes two parameters: the color and the
 | `#[[|Transparent text]]`    | #[[|Transparent text]]    |
 | `#[[#FDCAB9|Cool color]]`   | #[[#FDCAB9|Cool color]]   |
 
+---
+
 ## Variable block reference
 
 Embeds content from a variable block into the page. For a `#cell-contents` variable block, the reference will be `<#cell-contents>`. As the variable block reference is an inline element, it can be used to insert blocks of content in places that usually only accept a single line (for example tables).
 
-// In the codeblocks describing kubedoc, zero-width space is used in order for backticks to not open/close code blocks.
-```kubedoc
->>> #cell-contents
-Some cool JS code below!
-`​`​`js
-console.log('Hello, world!')
-`​`​`
-<<<
+<#variable-block-example>
 
-| Title            |
-| <#cell-contents> |
-```
-
-will be rendered as:
-
->>> #cell-contents
-Some cool JS code below!
-```js
-console.log('Hello, world!')
-```
-<<<
-
-| Title            |
-| <#cell-contents> |
+---
 
 ## Special references
 
@@ -488,7 +507,7 @@ This wiki supports syntax highlighting for JavaScript and Java.
 **Examples**
 
 >>> warn
-Examples involving codeblock syntax use zero-width spaces between backticks to prevent code blocks from forming, they can't be copy-pasted plainly.
+Examples involving codeblock syntax use zero-width spaces between backticks to prevent code blocks from forming, thus the examples can't be copy-pasted plainly. Remove zero-width spaces in order to make the examples work.
 <<<
 
 ```kubedoc
@@ -698,3 +717,94 @@ Quote callout
 | <#warning-type> | <#warning-render> |
 | <#danger-type>  | <#danger-render>  |
 | <#quote-type>   | <#quote-render>   |
+
+## Variable blocks
+
+Variable blocks allow you to create reusable blocks of content, that may be inserted even in places, that normally except a single line (for example, tables).
+Variable blocks are not rendered by themselves, but when a [variable block reference](#variable-block-reference) is used to refer to this variable block, the contents of variable block will be inserted in place of a variable block reference.
+
+Syntax similar to that of [callouts](#callouts), except that the type used starts with `#`.
+
+```kubedoc
+>>> #<name>
+Variable block content
+<<<
+```
+where `<name>` is any string.
+
+**Example**
+
+<#variable-block-example>
+
+---
+
+## Horizontal rule
+
+Simply inserts a horizontal rule.
+
+>>> #hr
+---
+<<<
+
+| Syntax | Renders as |
+| `---`  | <#hr>      |
+
+---
+
+## Lists
+
+There are two kinds of lists: ordered and unordered. Unordered lists are marked with `-` (and not `*`). Ordered lists are marked `.` and are auto-numbered (and not `1.`, `2.`, etc.). There must be a space after `-` or `.` in order for list to form.
+
+>>> ul-example
+```kubedoc
+- Item
+- Another item
+- Yet another item
+```
+<<<
+>>> ul-render
+- Item
+- Another item
+- Yet another item
+<<<
+>>> ol-example
+```kubedoc
+. Item 1
+. Item 2
+. Item 3
+```
+<<<
+>>> ol-render
+. Item 1
+. Item 2
+. Item 3
+<<<
+>>> nested-example
+```kubedoc
+. Item 1
+  . Subitem 1
+  . Subitem 2
+    - Thing
+    - Another thing
+  . Subitem 3
+. Item 2
+. Item 3
+```
+<<<
+>>> nested-render
+. Item 1
+  . Subitem 1
+  . Subitem 2
+    - Thing
+    - Another thing
+  . Subitem 3
+. Item 2
+. Item 3
+<<<
+
+| Syntax            | Renders as       |
+| <#ul-example>     | <#ul-render>     |
+| <#ol-example>     | <#ol-render>     |
+| <#nested-example> | <#nested-render> |
+
+---
