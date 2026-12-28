@@ -43,7 +43,7 @@ console.log('Hello, world!')
 
 ## Comments
 
-Kubedoc supports comments! `//` starts a line comment. There are no block comments. The comment is not rendered on the page.
+Kubedoc supports comments! `//` starts a line comment. There are no block comments. The comment is not rendered on the article.
 
 **Example**
 ```kubedoc
@@ -177,17 +177,17 @@ Markdown-style links are meant to be used to link outside of this wiki, but can 
 
 ### MediaWiki-style links
 
-MediaWiki-style links are meant to link to articles inside of the wiki. These links don't support linking to anchors, but they will gain a popup displaying the subtitle of the article when hovered on. They will also verify, whether the page actually exists on the wiki.
+MediaWiki-style links are meant to link to articles inside of the wiki. These links don't support linking to anchors, but they will gain a popup displaying the subtitle of the article when hovered on. They will also verify, whether the article actually exists on the wiki.
 
 >>> #classref
 #[[red|Not recommended]] - this kind of link makes assumptions about the shape of the wiki.<br>If path starts with `$`, the link will refer to a class reference in `ref` folder. [Redirects](#class-name-redirects) will apply if applicable. If there's no such class reference, the link will refer to the article in `events` folder.
 <<<
 
-The page is located as follows:
-. `.` refers to this page.
+The article is located as follows:
+. `.` refers to this article.
 . <#classref>
-. If the name does not start with `/`, the link will refer to a subpage contained within this page's folder.
-. If the name does start with `/`, the link will refer to a page at the provided address. `wiki` is considered to be the root folder.
+. If the name does not start with `/`, the link will refer to a article contained within this article's folder.
+. If the name does start with `/`, the link will refer to a article at the provided address. `wiki` is considered to be the root folder.
 
 | Syntax                             | Results in                     |
 | `\[[/test]]`                       | [[/test]]                      |
@@ -272,7 +272,7 @@ Can be used to color text within itself. Takes two parameters: the color and the
 
 ## Variable block reference
 
-Embeds content from a variable block into the page. For a `#cell-contents` variable block, the reference will be `<#cell-contents>`. As the variable block reference is an inline element, it can be used to insert blocks of content in places that usually only accept a single line (for example tables).
+Embeds content from a variable block into the article. For a `#cell-contents` variable block, the reference will be `<#cell-contents>`. As the variable block reference is an inline element, it can be used to insert blocks of content in places that usually only accept a single line (for example tables).
 
 <#variable-block-example>
 
@@ -942,9 +942,9 @@ will be rendered as:
 
 ---
 
-## Large page links
+## Large article links
 
-Similar to [MediaWiki-style links](#mediawiki-style-links), with the same page resolution method, expect that they are rendered as a large card. They also support [badges](#badges). To add badges, add `+` after `]]]`, followed by specific strings.
+Similar to [MediaWiki-style links](#mediawiki-style-links), with the same article resolution method, expect that they are rendered as a large card. They also support [badges](#badges). To add badges, add `+` after `]]]`, followed by specific strings.
 
 >>> #large-test-render
 [[[/test]]]
@@ -995,7 +995,7 @@ Denotes an event available in server scripts.
 <<<
 >>> #cl-desc
 `cl`
-Denotes an event available in startup scripts.
+Denotes an event available in client scripts.
 <<<
 >>> #hr-desc
 `hr`
@@ -1007,19 +1007,19 @@ Denotes undocumented content.
 <<<
 >>> #ad-desc
 `ad`
-Denotes pages that are part of KubeJS addons.
+Denotes articles that are part of KubeJS addons.
 <<<
 >>> #built-in-desc
 `built-in`
-Denotes pages that are part of KubeJS.
+Denotes articles that are part of KubeJS.
 <<<
 >>> #first-party-desc
 `first-party`
-Denotes pages that belong to 1st party addons (made by KubeJS developers)
+Denotes articles that belong to 1st party addons (made by KubeJS developers)
 <<<
 >>> #third-party-desc
 `third-party`
-Denotes pages that belong to 3rd party addons (not made by KubeJS developers)
+Denotes articles that belong to 3rd party addons (not made by KubeJS developers)
 <<<
 
 >>> #large-test-render-st
@@ -1051,7 +1051,7 @@ Denotes pages that belong to 3rd party addons (not made by KubeJS developers)
 <<<
 
 >>> #result-in-test-title
-Results in (applied to [[/test]] page)
+Results in (applied to [[/test]] article)
 <<<
 
 | Badge               | <#result-in-test-title>          |
