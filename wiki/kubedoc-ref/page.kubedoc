@@ -722,7 +722,7 @@ Quote callout
 
 ## Variable blocks
 
-Variable blocks allow you to create reusable blocks of content, that may be inserted even in places, that normally except a single line (for example, tables).
+Variable blocks allow you to create reusable blocks of content, that may be inserted even in places, that normally expect a single line (for example, tables).
 Variable blocks are not rendered by themselves, but when a [variable block reference](#variable-block-reference) is used to refer to this variable block, the contents of variable block will be inserted in place of a variable block reference.
 
 Syntax similar to that of [callouts](#callouts), except that the type used starts with `#`.
@@ -834,6 +834,8 @@ A table cell may also have properties defined - note that properties must be dir
 |[prop1=value1,prop2=value2]
 ```
 
+## Table properties
+
 ### `merge`
 
 Will set the column span of the cell. The value should be an integer 1 or greater.
@@ -852,6 +854,10 @@ will be rendered as:
 ### `bg`
 
 Sets the background color of the cell. The color may be one of: `red`, `orange`, `yellow`, `green`, `blue`, `purple`, `magenta` or specified as a named CSS color or hex CSS color. If the `#RRGGBB` format is used, text color will be set to either white or black, depending on what contrasts better with the cell color.
+
+>>> info
+In articles, use `#RRGGBB` format only.
+<<<
 
 **Example**
 ```kubedoc
@@ -895,11 +901,11 @@ will be rendered as:
 
 ---
 
+### `align`
+
 >>> danger
 Not implemented yet!
 <<<
-
-### `align`
 
 Aligns text in the cell. `center` will align text to center. `right` will align text to the right. Any other value will align text to the left.
 
@@ -915,3 +921,100 @@ will be rendered as:
 | Aligned left                                  |
 |[align=center] Aligned center                  |
 |[align=right] Aligned right                    |
+
+---
+
+## Large page links
+
+Similar to [MediaWiki-style links](#mediawiki-style-links), with the same page resolution method, expect that they are rendered as a large card. They also support [badges](#badges). To add badges, add `+` after `]]]`, followed by specific strings.
+
+>>> #large-test-render
+[[[/test]]]
+<<<
+
+>>> #large-fake-page-render
+[[[/fake-page]]]
+<<<
+
+>>> #large-void-render
+[[[$void]]]+ud
+<<<
+
+>>> #large-id-render
+[[[$ID]]]+built-in+st+se+cl
+<<<
+
+>>> #large-basic-command-render
+[[[$ServerEvents/basicCommand]]]
+<<<
+
+>>> #large-subpage-render
+[[[subpage]]]
+<<<
+
+
+| Syntax                               | Results in                     |
+| `\[[[/test]]]`                       | <#large-test-render>           |
+| `\[[[/fake-page]]]`                  | <#large-fake-page-render>      |
+| `\[[[$void]]]+ud`                    | <#large-void-render>           |
+| `\[[[$ID]]]+built-in+st+se+cl`       | <#large-id-render>             |
+| `\[[[$ServerEvents/basicCommand]]]`  | <#large-basic-command-render>  |
+| `\[[[subpage]]]`                     | <#large-subpage-render>        |
+
+### Badges
+
+All badges are hardcoded in server software itself.
+
+>>> #large-test-render-st
+[[[/test]]]+st
+Used to denote an event available in startup scripts.
+<<<
+>>> #large-test-render-se
+[[[/test]]]+se
+Used to denote an event available in server scripts.
+<<<
+>>> #large-test-render-cl
+[[[/test]]]+cl
+Used to denote an event available in client scripts.
+<<<
+>>> #large-test-render-hr
+[[[/test]]]+hr
+Used to denote an event that has a result, that may be set by the event callback.
+<<<
+>>> #large-test-render-ud
+[[[/test]]]+ud
+Used to denote undocumented content.
+<<<
+>>> #large-test-render-ad
+[[[/test]]]+ad
+Used to denote pages that are part of KubeJS addons.
+<<<
+>>> #large-test-render-built-in
+[[[/test]]]+built-in
+Used to denote pages that are part of KubeJS.
+<<<
+>>> #large-test-render-first-party
+[[[/test]]]+first-party
+Used to denote pages that belong to 1st party addons (made by KubeJS developers)
+<<<
+>>> #large-test-render-third-party
+[[[/test]]]+third-party
+Used to denote pages that belong to 3rd party addons (not made by KubeJS developers)
+<<<
+
+
+
+>>> #result-in-test-title
+Results in (applied to [[/test]] page)
+<<<
+
+| Badge         | <#result-in-test-title>          |
+| `st`          | <#large-test-render-st>          |
+| `se`          | <#large-test-render-se>          |
+| `cl`          | <#large-test-render-cl>          |
+| `hr`          | <#large-test-render-hr>          |
+| `ud`          | <#large-test-render-ud>          |
+| `ad`          | <#large-test-render-ad>          |
+| `built-in`    | <#large-test-render-built-in>    |
+| `first-party` | <#large-test-render-first-party> |
+| `third-party` | <#large-test-render-third-party> |
