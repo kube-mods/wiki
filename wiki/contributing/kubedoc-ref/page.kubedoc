@@ -200,6 +200,24 @@ The page is located as follows:
 
 ---
 
+### User
+
+Can be used to refer to a user that is logged in to kubejs.com.
+
+The syntax is:
+```kubedoc
+[[@<userID>]]
+```
+where `<userID>` is an 8-character kubejs.com user ID.
+To learn about your user ID, if you're logged in, click on "Profile" button (top right of the page). Your ID will be shown in the "ID" section of Profile Info.
+
+**Example**
+```kubedoc
+[[@00000001]]
+```
+will be rendered as:
+[[@00000001]]
+
 ### Media
 
 Can be used to link to media (image or video). If the path does not start with a slash, the file is found in the same folder as the article. Otherwise, the `wiki` folder is considered to be the root. Can also have a description (alternative text) attached to it.
@@ -578,7 +596,7 @@ public class Greeter {
 
 (or "dropdown list", "spoiler block", etc.)
 
-Useful for hiding less relevant info from the user unless the user clicks on the disclosure widget to expand it. `|>` opens the widget. Text on the same line as `|>` appears in the summary of the widget. `<|` closes the widget. Contents between `|>` and `<|` are the details hidden by default. You can add `+` after `|>` (`|>+`) to make the widget open by default.
+Useful for hiding less relevant info from the user unless the user clicks on the disclosure widget to expand it. `|>` opens the widget. Text on the same line as `|>` appears in the summary of the widget. `<|` closes the widget. Contents between `|>` and `<|` are the details hidden by default. You can add `+` after `|>` (`|>+`) to make the widget open by default. Disclosure widgets may be nested inside of each other.
 
 **Examples**
 
@@ -610,7 +628,7 @@ Right there!
 ---
 ## Tabs
 
-Useful for grouping similar information together, where the reader needs to see only one of the options at a time - for example scripts made for different versions of Minecraft. Syntax similar to [disclosure widget](#disclosure-widget), except that it chains multiple disclosure widgets together. There may be only one tab opened with `|>+` at a time - that tab is selected by default. If there are no open by default tabs, the first tab is open by default.
+Useful for grouping similar information together, where the reader needs to see only one of the options at a time - for example scripts made for different versions of Minecraft. Syntax similar to [disclosure widget](#disclosure-widget), except that it chains multiple disclosure widgets together. There may be only one tab opened with `|>+` at a time - that tab is selected by default. If there are no open by default tabs, the first tab is open by default. Like disclosure widgets, tabs may be nested inside of each other.
 
 **Examples**
 
@@ -981,27 +999,27 @@ Denotes an event available in startup scripts.
 <<<
 >>> #hr-desc
 `hr`
-Used to denote an event that has a result, that may be set by the event callback.
+Denotes an event that has a result, that may be set by the event callback.
 <<<
 >>> #ud-desc
 `ud`
-Used to denote undocumented content.
+Denotes undocumented content.
 <<<
 >>> #ad-desc
 `ad`
-Used to denote pages that are part of KubeJS addons.
+Denotes pages that are part of KubeJS addons.
 <<<
 >>> #built-in-desc
 `built-in`
-Used to denote pages that are part of KubeJS.
+Denotes pages that are part of KubeJS.
 <<<
 >>> #first-party-desc
 `first-party`
-Used to denote pages that belong to 1st party addons (made by KubeJS developers)
+Denotes pages that belong to 1st party addons (made by KubeJS developers)
 <<<
 >>> #third-party-desc
-`third-partyad`
-Used to denote pages that belong to 3rd party addons (not made by KubeJS developers)
+`third-party`
+Denotes pages that belong to 3rd party addons (not made by KubeJS developers)
 <<<
 
 >>> #large-test-render-st
