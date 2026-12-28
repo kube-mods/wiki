@@ -49,8 +49,31 @@ Kubedoc supports comments! `//` starts a line comment. There are no block commen
 
 **Example**
 ```kubedoc
+Article stuff // Commenting something...
+```
+gets rendered as:
+Article stuff // Commenting something...
+
+---
+
+// Technically, that's a block element, but to make it more concise, comment with no text before it lands here as well.
+```kubedoc
 // Commenting something...
 ```
+won't get rendered at all.
+
+---
+
+## Line break
+
+Kubedoc does not support HTML tags. It does however supports a `<br>` element that inserts a new line.
+
+**Example**
+```kubedoc
+Line one<br>Line two
+```
+will be rendered as:
+Line one<br>Line two
 
 ---
 
@@ -382,10 +405,13 @@ Hall of fame: Addon developers (unfinished)
 ---
 
 ## Class member
-#[[red|Deprecated]]:
+
+>>> danger
+Deprecated:
 - This element makes assumptions about the shape of the wiki.
 - TypeScript-like syntax is proven to be confusing for beginners, as beginners confuse `name: Type` parameter syntax with object member syntax.
 - Much of the functionality of this element is degraded: Nowadays the component isn't syntax highlighted, types don't link anywhere.
+<<<
 
 Describes a class member (field or method) using TypeScript-like syntax:
 ```
@@ -400,7 +426,7 @@ A parameter can be marked as optional by putting `?` before `:` separating param
 // Used types are parsed and transformed into links to class references in `ref` folder.
 // At least that used to be the case - nowadays no links are generated.
 
-Class member name can have a leading dot, but nothing behind it. If a parameter or return value does not specify a type, the type becomes `unknown`.
+Class member name can have a leading dot, but nothing behind it. If a parameter does not specify a type, the type becomes `unknown`.
 
 If used together with a [header](#headers), the name of the header will become the name of the member.
 
@@ -454,3 +480,221 @@ When used as a type:
 | `$$isInFluidType(predicate: BiPredicate<FluidType, Double>, isForAllTypes?: boolean): boolean` | $$isInFluidType(predicate: BiPredicate<FluidType, Double>, isForAllTypes?: boolean): boolean |
 
 # Block elements
+
+## Code blocks
+
+This wiki supports syntax highlighting for JavaScript and Java.
+
+**Examples**
+
+>>> warn
+Examples involving codeblock syntax use zero-width spaces between backticks to prevent code blocks from forming, they can't be copy-pasted plainly.
+<<<
+
+```kubedoc
+`​`​`js
+ServerEvents.recipes(event => {
+	event.shaped('minecraft:diamond', [
+		'CCC',
+		'CCC',
+		'CCC'
+	], {
+		C: 'minecraft:coal_block'
+	})
+})
+`​`​`
+```
+will be rendered as:
+```js
+ServerEvents.recipes(event => {
+	event.shaped('minecraft:diamond', [
+		'CCC',
+		'CCC',
+		'CCC'
+	], {
+		C: 'minecraft:coal_block'
+	})
+})
+```
+
+---
+
+```kubedoc
+`​`​`java
+public class Greeter {
+	@NotNull
+	private final String name;
+
+	public Greeter(@NotNull String name) {
+		this.name = name;
+	}
+
+	public void greet() {
+		System.out.println("Hello, " + name + "!")
+	}
+}
+`​`​`
+```
+will be rendered as:
+```java
+public class Greeter {
+	@NotNull
+	private final String name;
+
+	public Greeter(@NotNull String name) {
+		this.name = name;
+	}
+
+	public void greet() {
+		System.out.println("Hello, " + name + "!")
+	}
+}
+```
+
+---
+
+## Disclosure widget
+
+(or "dropdown list", "spoiler block", etc.)
+
+Useful for hiding less relevant info from the user unless the user clicks on the disclosure widget to expand it. `|>` opens the widget. Text on the same line as `|>` appears in the summary of the widget. `<|` closes the widget. Contents between `|>` and `<|` are the details hidden by default. You can add `+` after `|>` (`|>+`) to make the widget open by default.
+
+**Examples**
+
+```kubedoc
+|> Lipsum
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus lacus ipsum, placerat pellentesque lectus vitae, euismod vehicula sapien. Vivamus orci mi, fringilla sit amet euismod non, ornare non massa. Pellentesque consequat viverra dui ac interdum. Pellentesque gravida ligula mi, vitae posuere ex sagittis eu. Mauris malesuada accumsan dolor in varius. Cras feugiat magna sit amet pellentesque egestas.
+<|
+```
+will be rendered as:
+|> Lipsum
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus lacus ipsum, placerat pellentesque lectus vitae, euismod vehicula sapien. Vivamus orci mi, fringilla sit amet euismod non, ornare non massa. Pellentesque consequat viverra dui ac interdum. Pellentesque gravida ligula mi, vitae posuere ex sagittis eu. Mauris malesuada accumsan dolor in varius. Cras feugiat magna sit amet pellentesque egestas.
+<|
+
+---
+
+```kubedoc
+|>+ I'm open by default!
+Awesone game design!
+Right there!
+<|
+```
+will be rendered as:
+
+|>+ I'm open by default!
+Awesone game design!
+Right there!
+<|
+
+---
+## Tabs
+
+Useful for grouping similar information together, where the reader needs to see only one of the options at a time - for example scripts made for different versions of Minecraft. Syntax similar to [disclosure widget](#disclosure-widget), except that it chains multiple disclosure widgets together. There may be only one tab opened with `|>+` at a time - that tab is selected by default. If there are no open by default tabs, the first tab is open by default.
+
+**Examples**
+
+```kubedoc
+|> Tab 1 name
+Content of tab 1
+<||> Tab 2 name
+Content of tab 2
+<||> Tab 3 name
+Content of tab 3
+<|
+```
+will be rendered as:
+|> Tab 1 name
+Content of tab 1
+<||> Tab 2 name
+Content of tab 2
+<||> Tab 3 name
+Content of tab 3
+<|
+
+---
+
+```kubedoc
+|> Tab 1 name
+Content of tab 1
+<||>+ Tab 2 name
+Content of tab 2 (open by default)
+<||> Tab 3 name
+Content of tab 3
+<|
+```
+will be rendered as:
+|> Tab 1 name
+Content of tab 1
+<||>+ Tab 2 name
+Content of tab 2 (open by default)
+<||> Tab 3 name
+Content of tab 3
+<|
+
+---
+
+## Callouts
+
+(or asides)
+
+Allow you to put emphasis on some important info.
+
+The general syntax for callouts is:
+```kubedoc
+>>> <type>
+Callout content
+<<<
+```
+where `<type>` depends on the type of the callout.
+
+>>> #info-type
+`i` or `info`
+<<<
+>>> #info-render
+>>> info
+Info callout
+<<<
+<<<
+
+>>> #success-type
+`s` or `success`
+<<<
+>>> #success-render
+>>> success
+Success callout
+<<<
+<<<
+
+>>> #warning-type
+`w`, `warn` or `warning`
+<<<
+>>> #warning-render
+>>> warning
+Warning callout
+<<<
+<<<
+
+>>> #danger-type
+`d` or `danger`
+<<<
+>>> #danger-render
+>>> danger
+Danger callout
+<<<
+<<<
+
+>>> #quote-type
+Any other type not starting with `#`, or not specified
+<<<
+>>> #quote-render
+>>>
+Quote callout
+<<<
+<<<
+
+| Callout type    | Renders as        |
+| <#info-type>    | <#info-render>    |
+| <#success-type> | <#success-render> |
+| <#warning-type> | <#warning-render> |
+| <#danger-type>  | <#danger-render>  |
+| <#quote-type>   | <#quote-render>   |
