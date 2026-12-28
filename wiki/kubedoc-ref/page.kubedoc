@@ -252,41 +252,134 @@ console.log('Hello, world!')
 
 These references are hardcoded into the wiki server software itself:
 
+>>> #event-list
 ### `<#$event-list>`
+<<<
+
+>>> #event-list-description
 Displays a list of events.
 See [[/events]] for example of usage.
+<<<
 
+| <#event-list>             |
+| <#event-list-description> |
+
+---
+
+>>> #st-s
 ### `<#$st-s>`
+<<<
+
+>>> #st-s-description
 Displays a stylized link to `folder-structure/startup-scripts` article.
 <#$st-s>
+<<<
 
+| <#st-s>             |
+| <#st-s-description> |
+
+---
+
+>>> #se-s
 ### `<#$se-s>`
+<<<
+
+>>> #se-s-description
 Displays a stylized link to `folder-structure/server-scripts` article.
 <#$se-s>
+<<<
 
+| <#se-s>             |
+| <#se-s-description> |
+
+---
+
+>>> #cl-s
 ### `<#$cl-s>`
+<<<
+
+>>> #cl-s-description
 Displays a stylized link to `folder-structure/client-scripts` article.
 <#$cl-s>
+<<<
 
+| <#cl-s>             |
+| <#cl-s-description> |
+
+---
+
+>>> #preview-list
 ### `<#$preview-list>`
+<<<
+
+>>> #preview-list-description
 A list of PR previews.
 See [[/preview]] for example of usage.
+<<<
 
+| <#preview-list>             |
+| <#preview-list-description> |
+
+---
+
+>>> #hof-main-devs
 ### `<#$hof-main-devs>`
+<<<
+
+>>> #hof-main-devs-description
 Hall of fame: Main devs (unfinished)
 <#$hof-main-devs>
+<<<
 
+| <#hof-main-devs>             |
+| <#hof-main-devs-description> |
+
+---
+
+>>> #hof-contributors
 ### `<#$hof-contributors>`
-Hall of fame: Contributors (unfinished)
-<#$hof-main-devs>
+<<<
 
+>>> #hof-contributors-description
+Hall of fame: Contributors (unfinished)
+<#$hof-contributors>
+<<<
+
+| <#hof-contributors>             |
+| <#hof-contributors-description> |
+
+---
+
+>>> #hof-wiki-contributors
 ### `<#$hof-wiki-contributors>`
+<<<
+
+>>> #hof-wiki-contributors-description
 Hall of fame: Wiki contributors (unfinished)
 <#$hof-wiki-contributors>
 
+
+<<<
+
+| <#hof-wiki-contributors>             |
+| <#hof-wiki-contributors-description> |
+
+---
+
+>>> #hof-addon-developers
 ### `<#$hof-addon-developers>`
+<<<
+
+>>> #hof-addon-developers-description
 Hall of fame: Addon developers (unfinished)
 <#$hof-addon-developers>
+
+<<<
+
+| <#hof-addon-developers>             |
+| <#hof-addon-developers-description> |
+
+---
 
 ## Class member
 #[[red|Deprecated]]:
