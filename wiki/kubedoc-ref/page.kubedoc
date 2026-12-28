@@ -834,6 +834,42 @@ A table cell may also have properties defined - note that properties must be dir
 |[prop1=value1,prop2=value2]
 ```
 
+### `merge`
+
+Will set the column span of the cell. The value should be an integer 1 or greater.
+
+**Example**
+```kubedoc
+| Header 1 | Header 2 | Header 3 |
+| Cell 1   |[merge=2] Cell 2     |
+```
+will be rendered as:
+| Header 1 | Header 2 | Header 3 |
+| Cell 1   |[merge=2] Cell 2     |
+
+---
+
+### `bg`
+
+Sets the background color of the cell. The color may be one of: `red`, `orange`, `yellow`, `green`, `blue`, `purple`, `magenta` or specified as a named CSS color or hex CSS color. If the `#RRGGBB` format is used, text color will be set to either white or black, depending on what contrasts better with the cell color.
+
+**Example**
+```kubedoc
+| Header                     |
+|[bg=yellow] Yellow          |
+|[bg=magenta] Magenta        |
+|[bg=#FFCCFF] Bright color   |
+|[bg=#221144] Dark color     |
+```
+will be rendered as:
+| Header                     |
+|[bg=yellow] Yellow          |
+|[bg=magenta] Magenta        |
+|[bg=#FFCCFF] Bright color   |
+|[bg=#221144] Dark color     |
+
+---
+
 ### `stretch`
 >>> warn
 Does not work as intended - it was intended to allow for disabling stretching tables to full width, however due to improper CSS, table width is of maximum table content regardless of this setting.
@@ -857,18 +893,11 @@ will be rendered as:
 |[stretch=false] Header 1 | Header 2 |
 | Cell 1                  | Cell 2   |
 
-### `merge`
+---
 
-Will set the column span of the cell. The value should be an integer 1 or greater.
-
-**Example**
-```kubedoc
-| Header 1 | Header 2 | Header 3 |
-| Cell 1   |[merge=2] Cell 2     |
-```
-will be rendered as:
-| Header 1 | Header 2 | Header 3 |
-| Cell 1   |[merge=2] Cell 2     |
+>>> danger
+Not implemented yet!
+<<<
 
 ### `align`
 
@@ -876,32 +905,13 @@ Aligns text in the cell. `center` will align text to center. `right` will align 
 
 **Example**
 ```kubedoc
-| Header                       |
-| Aligned left                 |
-|[align=center] Aligned center |
-|[align=right] Aligned right   |
+| Very long header, just to make it long enough |
+| Aligned left                                  |
+|[align=center] Aligned center                  |
+|[align=right] Aligned right                    |
 ```
 will be rendered as:
-| Header                       |
-| Aligned left                 |
-|[align=center] Aligned center |
-|[align=right] Aligned right   |
-
-### `bg`
-
-Sets the background color of the cell. The color may be one of: `red`, `orange`, `yellow`, `green`, `blue`, `purple`, `magenta` or specified as a named CSS color or hex CSS color. If the `#RRGGBB` format is used, text color will be set to either white or black, depending on what contrasts better with the cell color.
-
-**Example**
-```kubedoc
-| Header                     |
-|[bg=yellow] Yellow          |
-|[bg=magenta] Magenta        |
-|[bg=#FF99AA] Bright color   |
-|[bg=#221144] Dark color     |
-```
-will be rendered as:
-| Header                     |
-|[bg=yellow] Yellow          |
-|[bg=magenta] Magenta        |
-|[bg=#FFEEFF] Bright color   |
-|[bg=#221144] Dark color     |
+| Very long header, just to make it long enough |
+| Aligned left                                  |
+|[align=center] Aligned center                  |
+|[align=right] Aligned right                    |
