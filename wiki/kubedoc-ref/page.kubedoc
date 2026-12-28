@@ -903,5 +903,5 @@ will be rendered as:
 | Header                     |
 |[bg=yellow] Yellow          |
 |[bg=magenta] Magenta        |
-|[bg=#FF99AA] Bright color   |
+|[bg=#FFEEFF] Bright color   |
 |[bg=#221144] Dark color     |
