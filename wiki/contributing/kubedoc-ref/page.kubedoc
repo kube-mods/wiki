@@ -478,6 +478,7 @@ When used as a type:
 ```kubedoc
 $$displayName(name: Component): self
 ```
+
 will be rendered as:
 $$displayName(name: Component): self
 
@@ -520,7 +521,6 @@ $$field: Entity
 ```
 will be rendered as:
 $$field: Entity
-```
 
 ---
 
