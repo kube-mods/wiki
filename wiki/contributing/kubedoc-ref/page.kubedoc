@@ -422,18 +422,13 @@ Not recommended:
 Describes a class member (field or method) using TypeScript-like syntax:
 ```
 fieldName: FieldType
+
 methodName(param1: Param1Type, param2?: Param2Type): ReturnType
 ```
 
-Types must be described like in Java: primitive types (`int`), class types (`ResourceLocation`), array types (`String[]`) and generic types (`Supplier<Integer>`) are all supported.
+Types must be described like in Java: primitive types (`int`), class types (`ResourceLocation`), array types (`String[]`) and generic types (`Supplier<Integer>`) are all supported. A parameter can be marked as optional by putting `?` before `:` separating parameter name from type. Used types are parsed and transformed into links to class references in `ref` folder. Class member name can have a leading dot, but nothing behind it. If a parameter does not specify a type, the type becomes `unknown`.
 
-A parameter can be marked as optional by putting `?` before `:` separating parameter name from type.
-
-Used types are parsed and transformed into links to class references in `ref` folder.
-
-Class member name can have a leading dot, but nothing behind it. If a parameter does not specify a type, the type becomes `unknown`.
-
-If used together with a [header](#headers), the name of the header will become the name of the member.
+If used together with a [header](#headers), the header will get its name from the member name.
 
 **Example**
 
