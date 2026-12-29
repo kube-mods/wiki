@@ -414,10 +414,9 @@ Hall of fame: Addon developers (unfinished)
 ## Class member
 
 >>> danger
-Deprecated:
+Not recommended:
 - This element makes assumptions about the shape of the wiki.
 - TypeScript-like syntax is proven to be confusing for beginners, as beginners confuse `name: Type` parameter syntax with object member syntax.
-- Much of the functionality of this element is degraded: Nowadays the component isn't syntax highlighted, types don't link anywhere.
 <<<
 
 Describes a class member (field or method) using TypeScript-like syntax:
@@ -430,8 +429,7 @@ Types must be described like in Java: primitive types (`int`), class types (`Res
 
 A parameter can be marked as optional by putting `?` before `:` separating parameter name from type.
 
-// Used types are parsed and transformed into links to class references in `ref` folder.
-// At least that used to be the case - nowadays no links are generated.
+Used types are parsed and transformed into links to class references in `ref` folder.
 
 Class member name can have a leading dot, but nothing behind it. If a parameter does not specify a type, the type becomes `unknown`.
 
@@ -477,14 +475,60 @@ When used as a type:
 
 ### Examples
 
-| Syntax                                                                                         | Results in                                                                                   |
-| `$$displayName(name: Component): self`                                                         | $$displayName(name: Component): self                                                         |
-| `$$displayName(name: Component)`                                                               | $$displayName(name: Component)                                                               |
-| `$$displayName(name): self`                                                                    | $$displayName(name): self                                                                    |
-| `$$.displayName(name: Component): self`                                                        | $$.displayName(name: Component): self                                                        |
-| `$$.distanceToSqr(position: Vec3): double`                                                     | $$.distanceToSqr(position: Vec3): double                                                     |
-| `$$field: Entity`                                                                              | $$field: Entity                                                                              |
-| `$$isInFluidType(predicate: BiPredicate<FluidType, Double>, isForAllTypes?: boolean): boolean` | $$isInFluidType(predicate: BiPredicate<FluidType, Double>, isForAllTypes?: boolean): boolean |
+```kubedoc
+$$displayName(name: Component): self
+```
+will be rendered as:
+$$displayName(name: Component): self
+
+---
+
+```kubedoc
+$$displayName(name: Component)
+```
+will be rendered as:
+$$displayName(name: Component)
+
+---
+
+```kubedoc
+$$displayName(name): self
+```
+will be rendered as:
+$$displayName(name): self
+
+---
+
+```kubedoc
+$$.displayName(name: Component): self
+```
+will be rendered as:
+$$.displayName(name: Component): self
+
+---
+
+```kubedoc
+$$.distanceToSqr(position: Vec3): double
+```
+will be rendered as:
+$$.distanceToSqr(position: Vec3): double
+
+---
+
+```kubedoc
+$$field: Entity
+```
+will be rendered as:
+$$field: Entity
+```
+
+---
+
+```kubedoc
+$$isInFluidType(predicate: BiPredicate<FluidType, Double>, isForAllTypes?: boolean): boolean
+```
+will be rendered as:
+$$isInFluidType(predicate: BiPredicate<FluidType, Double>, isForAllTypes?: boolean): boolean
 
 # Block elements
 
